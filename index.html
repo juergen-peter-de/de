@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a12">
+<meta name="description" content="Senior Python Engineer &amp; IT-Dienstleister für White-Label-Subcontracting: maßgeschneiderte KI-Lösungen, LLM-Integrationen, Daten-Pipelines und Python-Backends. Festpreis nach Vereinbarung, 0 € Setup-Fee.">
+<title>Max Mustermann — Python Engineering &amp; AI Subcontracting</title>
+<style>
+:root{
+  color-scheme:dark;--bg:#070a12;--panel:rgba(12,17,32,.78);--line:rgba(148,163,184,.17);
+  --text:#edf5ff;--muted:#9eacc1;--cyan:#00e5ff;--violet:#8067ff;--green:#10b981;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button,a{ -webkit-tap-highlight-color:transparent}
+button{color:inherit}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+.ambience{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#101c33 0,transparent 58%),linear-gradient(180deg,rgba(7,10,18,.1),#070a12 88%)}
+.orb{position:absolute;width:42vw;height:42vw;border-radius:50%;filter:blur(100px);opacity:.13;animation:breathe 13s ease-in-out infinite alternate}
+.orb.one{background:#00e5ff;top:4%;left:-18%}.orb.two{background:#7000ff;right:-18%;top:24%;animation-delay:-4s}.orb.three{background:#1d4ed8;left:40%;bottom:-32%;animation-delay:-8s}
+@keyframes breathe{to{transform:translate(6vw,4vh) scale(1.18);opacity:.22}}
+.grid-bg{position:fixed;inset:40% -30% -55%;z-index:-1;pointer-events:none;opacity:.13;transform:perspective(500px) rotateX(58deg);transform-origin:top center;background-image:linear-gradient(rgba(0,229,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.22) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent)}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+.mono,.eyebrow,.tag,.chip,.micro{font-family:var(--mono);letter-spacing:.06em}
+.mono,.eyebrow{color:var(--cyan);font-size:.72rem}
+header{position:sticky;top:0;z-index:20;background:rgba(7,10,18,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:.05em;white-space:nowrap}.brand small{display:block;color:var(--cyan);font:10px var(--mono);margin-top:3px}
+nav{display:flex;gap:20px;align-items:center;font-size:.82rem;color:#bec9d9}
+nav a:hover,.text-link:hover{color:var(--cyan)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.rate{font:11px var(--mono);color:var(--cyan);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(0,229,255,.55)}
+.btn.primary{background:linear-gradient(110deg,#00c9e8,#5f70ff);border-color:transparent;color:#04101b;box-shadow:0 8px 30px #00e5ff26}
+.status{width:8px;height:8px;background:var(--green);border-radius:50%;display:inline-block;position:relative;box-shadow:0 0 12px var(--green)}
+.status:after{content:"";position:absolute;inset:-5px;border:1px solid var(--green);border-radius:50%;animation:ping 1.8s infinite}
+@keyframes ping{to{transform:scale(2.2);opacity:0}}
+section{padding:90px 0}
+.hero{padding:78px 0 42px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:#0b1220;color:#b9c7d9;font:10px var(--mono)}
+h1{font-size:clamp(2.7rem,6vw,5.5rem);line-height:1.01;letter-spacing:-.055em;margin:24px 0}
+.gradient{background:linear-gradient(100deg,#fff 10%,#a4f6ff 55%,#8195ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:680px;color:#b4c0d2;font-size:1.08rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}
+.trust{display:flex;flex-wrap:wrap;gap:16px;color:#b6c4d5;font-size:.82rem}
+.trust span:before{content:"✓";color:var(--green);margin-right:7px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 #ffffff18,0 24px 70px #0004;overflow:hidden}
+.spotlight:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(0,229,255,.10),transparent 44%)}
+.hud{padding:22px}
+.hud-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;font:11px var(--mono);color:#c8d5e6}
+.live{display:flex;align-items:center;gap:8px;color:#b7f5db}
+.tabs{display:flex;gap:6px;margin:16px 0}
+.tab{border:1px solid var(--line);background:#0a1020;color:var(--muted);padding:8px 10px;border-radius:7px;font:10px var(--mono);cursor:pointer}
+.tab.active{color:var(--cyan);border-color:#00e5ff66;background:#00e5ff0c}
+.pipeline{display:grid;gap:9px}
+.stage{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#080e1b}
+.num{font:11px var(--mono);color:var(--cyan)}
+.stage b{font:11px var(--mono);letter-spacing:.04em}
+.stage small{margin-left:auto;color:var(--muted);font-size:.68rem}
+.telemetry{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.tile{padding:10px;border:1px solid var(--line);border-radius:8px;color:#aebbd0;font-size:.72rem}
+.tile b{display:block;color:#e1ebf8;font:10px var(--mono);margin-bottom:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.kpi{padding:17px;border:1px solid var(--line);border-radius:13px;background:#0b1120b8}
+.kpi b{display:block;color:var(--cyan);font:700 1.25rem var(--mono)}.kpi span{font-size:.78rem;color:var(--muted)}
+.section-head{max-width:760px;margin-bottom:30px}
+h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.08;letter-spacing:-.04em;margin:10px 0}
+.section-head p{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.service,.solution,.method,.skill-panel,.calc,.form-card,.compare-wrap{padding:23px}
+.service h3,.solution h3{margin:10px 0 7px;font-size:1.1rem}
+.service p,.solution p{color:var(--muted);font-size:.9rem}
+.icon{width:42px;height:42px;border:1px solid #00e5ff44;color:var(--cyan);display:grid;place-items:center;border-radius:12px;background:#00e5ff0c;font:18px var(--mono)}
+.text-link{display:inline-block;margin-top:12px;color:var(--cyan);font-size:.82rem}
+.solution{min-height:270px;transform-style:preserve-3d;transition:transform .18s,border-color .2s}
+.solution:hover{border-color:#00e5ff55}
+.solution:after{content:"";position:absolute;right:12px;top:9px;width:24px;height:24px;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan);opacity:.65}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:.63rem;color:#c2d0df;border:1px solid #ffffff19;border-radius:5px;padding:5px 7px;background:#ffffff06;letter-spacing:0}
+.terminal{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.method-tabs{display:grid;gap:7px}
+.method-tabs button{padding:13px;text-align:left;border-radius:8px;border:1px solid var(--line);background:#0a1020;color:#bac7d8;font:10px var(--mono);cursor:pointer}
+.method-tabs button.active{border-color:#00e5ff65;color:var(--cyan)}
+.method h3{margin-top:0}
+.method p,.method li{color:var(--muted)}
+.compare-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:.81rem}
+th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font:11px var(--mono);color:#cbd8e8}
+td{color:#aebbd0}
+th:last-child,td:last-child{background:#00e5ff0c;color:#e9faff;border-left:1px solid #00e5ff48}
+.note{font-size:.75rem;color:var(--muted);margin:14px 0 0}
+.calc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;align-items:start}
+.field{margin-bottom:20px}
+.field label{display:block;color:#c8d4e2;font-size:.84rem;margin-bottom:8px}
+input[type=range]{width:100%;accent-color:var(--cyan)}
+.range-meta{display:flex;justify-content:space-between;color:var(--muted);font:11px var(--mono)}
+.displays{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.display{padding:16px;border:1px solid var(--line);border-radius:11px;background:#080e1b}
+.display small{display:block;color:var(--muted);font:10px var(--mono);min-height:30px}
+.display b{font:700 1.5rem var(--mono);color:var(--cyan)}
+.skill-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nodes{display:flex;flex-wrap:wrap;gap:9px}
+.node{border:1px solid var(--line);background:#0a1020;color:#c4d1e0;padding:10px 12px;border-radius:30px;cursor:pointer;font-size:.78rem}
+.node.active{border-color:#00e5ff66;color:var(--cyan);background:#00e5ff0d}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{padding:17px;border-top:1px solid var(--cyan);background:#0b1120b8;border-radius:0 0 10px 10px}
+.step b{font:11px var(--mono);color:var(--cyan)}.step p{font-size:.82rem;color:var(--muted)}
+.faq details{border-bottom:1px solid var(--line);padding:15px 0}
+.faq summary{cursor:pointer;color:#e2eaf4;font-weight:650}
+.faq details p{color:var(--muted);font-size:.88rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-card label{display:block;font-size:.8rem;color:#c9d5e4;margin-bottom:6px}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#080e1b;color:var(--text)}
+.form-card textarea{min-height:115px;resize:vertical}
+.full{grid-column:1/-1}
+.checkbox{display:flex!important;gap:9px;align-items:flex-start}
+.checkbox input{width:auto!important;margin-top:5px}
+.demo{padding:12px;border:1px solid #f0b43c55;border-radius:8px;color:#f4d28d;font-size:.78rem;background:#f0b43c0b}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer button{background:none;border:0;color:#b9c9da;cursor:pointer;padding:0 0 0 14px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}
+.reveal.visible{opacity:1;transform:none}
+#top{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border:0;border-radius:50%;background:#0c1424;color:var(--cyan);display:grid;place-items:center;z-index:25;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+#top.show{opacity:1;pointer-events:auto}
+#top svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#top circle{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:138;stroke-dashoffset:138;filter:drop-shadow(0 0 4px var(--cyan))}
+#top span{font-size:20px}
+dialog{color:var(--text);background:#0c1220;border:1px solid var(--line);border-radius:14px;max-width:620px;width:calc(100% - 30px);padding:25px}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+dialog p{color:var(--muted);font-size:.9rem}
+@media(max-width:900px){nav{display:none}.hero-grid,.calc-grid,.skill-layout{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{width:min(100% - 28px,1160px)}section{padding:64px 0}.hero{padding-top:50px}.grid3,.grid2,.timeline{grid-template-columns:1fr}.terminal{grid-template-columns:1fr}.method-tabs{grid-template-columns:1fr 1fr}.rate{display:none}.kpis{gap:8px}.kpi{padding:13px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.telemetry{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="ambience"><i class="orb one"></i><i class="orb two"></i><i class="orb three"></i></div>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#start">MAX MUSTERMANN<small>// PYTHON ENGINEERING &amp; AI SUBCONTRACTING</small></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a><a href="#stack">Tech-Stack</a><a href="#vergleich">Modellvergleich</a>
+      <a href="#kalkulator">Projekt-Kalkulator</a><a href="#methodik">Methodik</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right"><span class="rate">FESTPREIS NACH VEREINBARUNG</span><a class="btn primary" href="#kontakt"><i class="status"></i> Projekt anfragen</a></div>
+  </div>
+</header>
+
+<main id="start">
+<section class="hero wrap">
+  <div class="hero-grid">
+    <div class="reveal">
+      <div class="pill"><i class="status"></i> SENIOR PYTHON ENGINEER · WHITE-LABEL SUBCONTRACTING · KEIN RECRUITING-ENGPASS</div>
+      <h1 class="gradient">Produktive Python- &amp; KI-Architekturen für Ihre Kundenprojekte — ohne Recruiting-Engpass.</h1>
+      <p class="lead">Ich unterstütze Softwarehäuser, IT-Systemhäuser und KI-Agenturen im White-Label-Subcontracting: von der RAG-Pipeline über LLM-Integrationen bis zum skalierbaren FastAPI-Backend — auf Wunsch vollständig unter Ihrer Marke und DSGVO-konform.</p>
+      <div class="actions"><a class="btn primary" href="#kontakt">Projekt Festpreis anfragen →</a><a class="btn" href="#kalkulator">Projekt-Umfang konfigurieren</a></div>
+      <div class="trust"><span>0 € Setup-Fee</span><span>Festpreis-Garantie</span><span>100 % White-Label &amp; NDA</span></div>
+    </div>
+    <div class="card spotlight hud reveal">
+      <div class="hud-head"><span>DEV PIPELINE // LIVE HUD</span><span class="live"><i class="status"></i><span id="hudStatus">STATUS: AKTIV</span></span></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-mode="rag">KI &amp; RAG-PIPELINE</button><button class="tab" data-mode="backend">BACKEND &amp; API</button><button class="tab" data-mode="automation">AUTOMATISIERUNG</button>
+      </div>
+      <div class="pipeline">
+        <div class="stage"><span class="num">01</span><b>ARCHITEKTUR &amp; SCOPING</b><small>Anforderungen &amp; Schnittstellen</small></div>
+        <div class="stage"><span class="num">02</span><b>DATEN &amp; LLM-PIPELINE</b><small id="stakeholder">RAG, Embeddings &amp; API-Anbindung</small></div>
+        <div class="stage"><span class="num">03</span><b>PYTHON BACKEND</b><small id="focus">FastAPI, Async &amp; Clean Code</small></div>
+        <div class="stage"><span class="num">04</span><b>TESTING &amp; SECURITY</b><small>Unit-Tests, DSGVO &amp; On-Premise/Cloud</small></div>
+        <div class="stage"><span class="num">05</span><b>HANDOVER &amp; DOKU</b><small id="next">Git-Übergabe &amp; Deployment</small></div>
+      </div>
+      <div class="telemetry">
+        <div class="tile"><b>FOKUS</b>Python &amp; KI-Engineering</div><div class="tile"><b>STACK</b>FastAPI · LangChain · pgvector</div>
+        <div class="tile"><b>ANSATZ</b>Clean Code &amp; Agile Sprints</div><div class="tile"><b>ERGEBNIS</b>Getesteter Code &amp; dokumentierte Übergabe</div>
+      </div>
+    </div>
+  </div>
+  <div class="kpis reveal">
+    <div class="kpi"><b>PYTHON &amp; AI</b><span>Spezialisierter Technologie-Fokus</span></div>
+    <div class="kpi"><b>FESTPREIS</b><span>Planbare Projekt-Budgets</span></div>
+    <div class="kpi"><b>WHITE-LABEL</b><span>Nahtlose Team-Integration</span></div>
+    <div class="kpi"><b>SOFORT STARTKLAR</b><span>Kein langes Onboarding</span></div>
+  </div>
+</section>
+
+<section id="leistungen">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">01 // LEISTUNGEN</div><h2>Maßgeschneiderte KI-Lösungen &amp; Python-Backends — umgesetzt in Ihrem Auftrag.</h2></div>
+    <div class="grid3">
+      <article class="card spotlight service reveal"><div class="icon">↗</div><h3>White-Label Subcontracting für Agenturen &amp; Systemhäuser</h3><p>Übernahme kompletter Arbeitspakete im Kundenauftrag unter NDA — mit direkter Integration in Ihre bestehenden Git-Repos und Projektmanagement (Jira/Linear). Ihr Kunde sieht Ihr Team, Sie bekommen zuverlässige Umsetzungskapazität.</p><a class="text-link choose" href="#kontakt" data-cooperation="White-Label Subcontracting">Zusammenarbeit im Formular wählen →</a></article>
+      <article class="card spotlight service reveal"><div class="icon">⌘</div><h3>Maßgeschneiderte KI- &amp; LLM-Systeme</h3><p>Entwicklung produktiver RAG-Pipelines, Multi-Agent-Workflows und Dokumentenanalysen — inklusive lokaler bzw. DSGVO-konformer KI-Modelle (Ollama/vLLM) für sensible Kundendaten.</p><a class="text-link choose" href="#kontakt" data-tech="KI & LLM-Integration">Schwerpunkt im Formular wählen →</a></article>
+      <article class="card spotlight service reveal"><div class="icon">⟲</div><h3>Python-Backends &amp; Daten-Automatisierung</h3><p>Bau performanter APIs, ETL-Datenstrecken und ERP-/CRM-Schnittstellen — zur Ablösung manueller Prozesse und als solides Fundament für Ihre Kundenprojekte.</p><a class="text-link choose" href="#kontakt" data-tech="Daten-Pipeline & Automatisierung">Schwerpunkt im Formular wählen →</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">02 // TECH-STACK &amp; PORTFOLIO-KOMPETENZ</div><h2>Technologie-Expertise, die in Produktion besteht.</h2><p>Vom Prototyp bis zur skalierbaren Lösung: erprobte Python- und KI-Werkzeuge, sauber integriert in Ihre Systemlandschaft.</p></div>
+    <div class="grid2">
+      <article class="card spotlight solution reveal"><div class="icon">⌁</div><div class="eyebrow">01 // CORE PYTHON &amp; BACKEND</div><h3>Python-Backends &amp; APIs</h3><p>Performante, typsichere Services mit klarer Struktur und sauberer Fehlerbehandlung.</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Pydantic</span><span class="chip">AsyncIO</span><span class="chip">REST &amp; GraphQL APIs</span><span class="chip">Docker</span><span class="chip">Linux</span></div><a class="text-link choose" href="#kontakt" data-tech="Python Backend / API">Diesen Schwerpunkt besprechen →</a></article>
+      <article class="card spotlight solution reveal"><div class="icon">▦</div><div class="eyebrow">02 // GENERATIVE AI &amp; LLMS</div><h3>Generative KI &amp; LLM-Integrationen</h3><p>Produktive RAG-Systeme und LLM-Workflows — auch On-Premise und DSGVO-konform.</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LlamaIndex</span><span class="chip">OpenAI / Anthropic APIs</span><span class="chip">Ollama / vLLM (On-Premise)</span><span class="chip">Vektordatenbanken (Qdrant)</span><span class="chip">pgvector</span></div><a class="text-link choose" href="#kontakt" data-tech="KI & LLM-Integration">Diesen Schwerpunkt besprechen →</a></article>
+      <article class="card spotlight solution reveal"><div class="icon">◇</div><div class="eyebrow">03 // DATA ENGINEERING &amp; ETL</div><h3>Daten-Pipelines &amp; Extraktion</h3><p>Robuste Datenstrecken von der Quelle bis ins berichtsfähige Zielsystem.</p><div class="chips"><span class="chip">Pandas</span><span class="chip">Polars</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Web-Scraping</span><span class="chip">Dokumenten- &amp; PDF-Extraktion (OCR)</span></div><a class="text-link choose" href="#kontakt" data-tech="Daten-Pipeline & Automatisierung">Diesen Schwerpunkt besprechen →</a></article>
+      <article class="card spotlight solution reveal"><div class="icon">✳</div><div class="eyebrow">04 // SECURITY, DSGVO &amp; DEPLOYMENT</div><h3>Sicherheit, Datenschutz &amp; Betrieb</h3><p>Reproduzierbare Deployments und geprüfter Code — regulatorisch sauber aufgesetzt.</p><div class="chips"><span class="chip">CI/CD (GitHub Actions / GitLab)</span><span class="chip">DSGVO-konforme Datenverarbeitung</span><span class="chip">EU AI Act Readiness</span><span class="chip">Unit- &amp; Integration-Testing (Pytest)</span></div><a class="text-link choose" href="#kontakt" data-tech="Python Backend / API">Diesen Schwerpunkt besprechen →</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="methodik">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">03 // OPERATIVE METHODIK</div><h2>Struktur statt Zufall in der Software-Entwicklung.</h2></div>
+    <div class="terminal reveal">
+      <div class="method-tabs">
+        <button class="active" data-step="0">01 SCOPING &amp; ARCHITEKTUR</button><button data-step="1">02 PROTOTYP &amp; DATA-SETUP</button>
+        <button data-step="2">03 AGILE ENTWICKLUNG</button><button data-step="3">04 ABNAHME &amp; HANDOVER</button>
+      </div>
+      <article class="card method" id="methodPanel"><div class="eyebrow">PHASE 01 // SCOPING &amp; ARCHITEKTUR</div><h3>Anforderungen, Schnittstellen und Systemgrenzen festlegen.</h3><p>Gemeinsam schärfen wir Anforderungen, Datenflüsse und Integrationspunkte. Daraus entsteht eine klare Architektur mit dokumentierten Technologie-Entscheidungen — als verlässliche Grundlage für Festpreis und Meilensteine.</p><ul><li>Anforderungen &amp; User Stories definieren</li><li>Architektur- &amp; Technologie-Entscheidungen dokumentieren</li><li>Arbeitspakete und Meilensteine festlegen</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="vergleich">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">04 // MODELLVERGLEICH</div><h2>Warum Festpreis-Subcontracting die kalkulierbarste Option ist.</h2></div>
+    <div class="card compare-wrap reveal"><table>
+      <thead><tr><th>Kriterium</th><th>Interne Festanstellung<br><small>Senior Python Developer</small></th><th>Große IT-Beratung</th><th>Stunden-Freelancer</th><th>Max Mustermann<br><small>Festpreis-Subcontracting</small></th></tr></thead>
+      <tbody>
+        <tr><td>Kostenmodell</td><td>Fixkosten + Nebenkosten</td><td>Hohe Tagessätze + Margen</td><td>Stundensatz, offenes Risiko</td><td>Festpreis nach Vereinbarung</td></tr>
+        <tr><td>Kostenrisiko bei Einarbeitung</td><td>Vorhanden — volle Gehaltslaufzeit</td><td>Modellabhängig, meist kostenintensiv</td><td>Volles Risiko beim Auftraggeber</td><td>Kein Risiko — klare Arbeitspakete</td></tr>
+        <tr><td>Seniorität</td><td>Abhängig von Besetzung</td><td>Oft junior-lastig, Partner-Verkauf</td><td>Erfahrungsabhängig</td><td>Spezialisierter Python &amp; KI-Fokus</td></tr>
+        <tr><td>Vertragslaufzeit</td><td>Unbefristete Anstellung</td><td>Lange Rahmenverträge</td><td>Vertragsabhängig</td><td>Keine Mindestlaufzeit</td></tr>
+        <tr><td>Sofortige Lieferfähigkeit</td><td>Recruiting-Aufwand von Monaten</td><td>Prozess- &amp; Teamgetrieben</td><td>Je nach Verfügbarkeit</td><td>Sofort startklar</td></tr>
+        <tr><td>Integration &amp; Branding</td><td>Internes Team</td><td>Agenturbranding, Zusatzkosten</td><td>Einzelleistung</td><td>100 % White-Label &amp; NDA</td></tr>
+      </tbody></table><p class="note">Sachlicher Modellvergleich mit unverbindlichen Orientierungswerten. Aufwand und Gesamtbedingungen variieren je nach Anbieter, Projektumfang und individueller Vereinbarung.</p></div>
+  </div>
+</section>
+
+<section id="kalkulator">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">05 // PROJEKT-UMFANG &amp; FESTPREIS-ORIENTIERUNG</div><h2>Projekt-Scope konfigurieren — Festpreis-Indikation in Sekunden.</h2></div>
+    <div class="calc-grid reveal">
+      <div class="card calc">
+        <div class="field"><label for="">Projektgröße / Komplexität</label>
+          <div class="nodes">
+            <button class="node size-node active" type="button" data-lo="5000" data-hi="9000" data-wlo="2" data-whi="4">MVP / Automatisierungs-Skript</button>
+            <button class="node size-node" type="button" data-lo="9000" data-hi="18000" data-wlo="4" data-whi="8">KI-Integration / RAG-Pipeline</button>
+            <button class="node size-node" type="button" data-lo="15000" data-hi="25000" data-wlo="8" data-whi="12">Komplettes Backend-Modul</button>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:0"><label>Optionen</label>
+          <div class="nodes">
+            <button class="node opt-node" type="button" data-lo="1500" data-hi="4000" data-wlo="1" data-whi="2">On-Premise / DSGVO-Setup</button>
+            <button class="node opt-node" type="button" data-lo="2000" data-hi="4500" data-wlo="1" data-whi="2">ERP-/CRM-API-Anbindung</button>
+            <button class="node opt-node" type="button" data-lo="1000" data-hi="3000" data-wlo="0" data-whi="1">Dokumenten-OCR / PDF-Extraktion</button>
+          </div>
+        </div>
+      </div>
+      <div class="displays">
+        <div class="display"><small>UNVERBINDLICHE FESTPREIS-INDIKATION</small><b id="scopePrice">5.000 – 9.000 €</b></div>
+        <div class="display"><small>GESCHÄTZTE UMSETZUNGSDAUER</small><b id="scopeWeeks">2–4 Wochen</b></div>
+        <div class="display"><small>SETUP-FEE</small><b id="scopeSetup">0 €</b></div>
+        <div class="display"><small>ABRECHNUNG</small><b id="scopeModel">Festpreis · Meilensteine</b></div>
+      </div>
+    </div>
+    <p class="note">Unverbindliche Indikation anhand typischer Projektprofile. Der verbindliche Festpreis wird nach technischem Scoping-Call individuell kalkuliert und in klar definierte Arbeitspakete mit Meilensteinen gegliedert.</p>
+  </div>
+</section>
+
+<section id="erfahrung">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">06 // ERFAHRUNGSSPEKTRUM</div><h2>Engineering-Kompetenz vom Prototyp bis zur produktiven KI-Architektur.</h2></div>
+    <div class="skill-layout reveal">
+      <div class="nodes">
+        <button class="node active" data-skill="Performante, typsichere APIs mit FastAPI, Pydantic und OpenAPI-Spezifikation.">FastAPI &amp; REST-APIs</button>
+        <button class="node" data-skill="Produktive Retrieval-Pipelines mit Embeddings, Chunking-Strategien und systematischer Evaluation.">RAG &amp; LLM-Systeme</button>
+        <button class="node" data-skill="Orchestrierung von Multi-Agent-Workflows mit klaren Guardrails und Testbarkeit.">Multi-Agent-Workflows</button>
+        <button class="node" data-skill="Qdrant und pgvector — vom Schema bis zur performanten Ähnlichkeitssuche.">Vektordatenbanken</button>
+        <button class="node" data-skill="Robuste Datenstrecken mit Pandas, Polars und geplanten Batch- bzw. Streaming-Jobs.">ETL &amp; Datentransformation</button>
+        <button class="node" data-skill="Datenmodelle, Migrationen und Caching-Strategien für hohe Last mit PostgreSQL und Redis.">PostgreSQL &amp; Redis</button>
+        <button class="node" data-skill="Automatisierte PDF- und Dokumentenextraktion inklusive Strukturvalidierung per OCR.">OCR &amp; Dokumenten-KI</button>
+        <button class="node" data-skill="Reproduzierbare Deployments mit Docker und CI/CD-Pipelines (GitHub Actions / GitLab).">Docker &amp; CI/CD</button>
+        <button class="node" data-skill="Pytest-Suiten, Integrationstests und Review-Disziplin als Standard.">Testing &amp; Qualität</button>
+        <button class="node" data-skill="On-Premise-LLMs (Ollama/vLLM) und datenschutzkonforme Verarbeitung nach deutschem bzw. europäischem Recht.">DSGVO &amp; EU AI Act</button>
+      </div>
+      <article class="card skill-panel"><div class="eyebrow">KOMPETENZ-PERSPEKTIVE</div><h3>Warum ein spezialisierter Python &amp; KI-Engineer Zeit und Budget schont</h3><p id="skillText" style="color:var(--muted)">Performante, typsichere APIs mit FastAPI, Pydantic und OpenAPI-Spezifikation.</p><p class="note">Subcontracting heißt: Sie erhaltenUmsetzungskompetenz ohne Agentur-Overhead — klare Schnittstellen, sauberer Code und dokumentierte Übergaben, integriert in Ihre Prozesse.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ablauf">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">07 // VORGEHENSWEISE</div><h2>Ein klarer Rahmen für Zusammenarbeit und Steuerung.</h2></div>
+    <div class="timeline reveal">
+      <div class="step"><b>01 // SCOPING-CALL</b><p>Anforderungen, Tech-Stack, Schnittstellen und Rahmen gemeinsam klären.</p></div>
+      <div class="step"><b>02 // FESTPREIS-ANGEBOT</b><p>Arbeitspakete, Meilensteine und Lieferumfang verbindlich fixieren.</p></div>
+      <div class="step"><b>03 // KICKOFF &amp; ENTWICKLUNG</b><p>Integration in Ihre Repos und Tools, agile Umsetzung mit Sprint-Reviews.</p></div>
+      <div class="step"><b>04 // ABNAHME &amp; HANDOVER</b><p>Abnahmetests, Dokumentation und saubere Übergabe an Ihr Team.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">08 // FAQ</div><h2>Häufige Fragen.</h2></div>
+    <div class="card faq" style="padding:10px 22px">
+      <details><summary>Wie läuft die Festpreis-Kalkulation ab?</summary><p>Nach einem kurzen technischen Scoping-Call definiere ich Arbeitspakete, Meilensteine und Lieferumfang. Daraus entsteht ein verbindlicher Festpreis — keine Abrechnung nach Stunden, keine Kostenrisiken durch offene Zyklen.</p></details>
+      <details><summary>Arbeiten Sie unter NDA / White-Label für unsere Endkunden?</summary><p>Ja. Ich arbeite vollständig unter Ihrem Markennamen: NDA für jeden Kundenkontakt, White-Label-Kommunikation und keineDirektansprache Ihrer Endkunden. Alle Arbeitspakete laufen formal in Ihrem Auftrag.</p></details>
+      <details><summary>Wie erfolgt die Code-Übergabe und Rechteabtretung?</summary><p>Sämtlicher Code wird in Ihren Git-Repositories entwickelt — kein Nachbearbeitungs-Export. Bei Abnahme trete ich die Nutzungs- und Verwertungsrechte vollständig ab und liefere Dokumentation, Tests und Deployment-Anleitung mit.</p></details>
+      <details><summary>Können KI-Lösungen DSGVO-konform auf deutschen Servern / On-Premise betrieben werden?</summary><p>Ja. Mit On-Premise-Setups (z. B. Ollama oder vLLM) oder EU-gehosteten Modellen bleibt die komplette Verarbeitung innerhalb Ihres Kontrollbereichs. Datensparsamkeit, Löschkonzepte und EU-AI-Act-Readiness fließen direkt in die Architektur ein.</p></details>
+      <details><summary>Warum Festpreis statt Stundensatz?</summary><p>Weil Budgets planbar sein müssen: Sie kennen die Gesamtkosten vor Start, ich trage das Umsetzungsrisiko. Klare Meilensteine sorgen für Transparenz, ohne dass jede kleine Absprache auf die Stoppuhr geht.</p></details>
+      <details><summary>Für welche Unternehmen eignet sich das Modell?</summary><p>Für Softwarehäuser, KI-Agenturen und IT-Systemhäuser in Deutschland, die Engpässe in Python- oder KI-Umsetzung brücken wollen — projektweise, ohne Recruiting-Aufwand, ohne Mindestlaufzeit und mit sofortiger Startklarheit.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">09 // PROJEKTANFRAGE</div><h2>Projekt anfragen.</h2><p>Skizzieren Sie kurz Ihr Vorhaben und den gewünschten Rahmen. Das Formular dient hier als Demo und versendet keine Daten.</p></div>
+    <form class="card form-card reveal" id="requestForm">
+      <div class="form-grid">
+        <div><label for="cooperationSelect">Art der Zusammenarbeit</label><select id="cooperationSelect"><option>White-Label Subcontracting</option><option>Festpreis-Projekt</option><option>MVP / Prototyp</option></select></div>
+        <div><label for="techSelect">Tech-Schwerpunkt</label><select id="techSelect"><option>KI &amp; LLM-Integration</option><option>Python Backend / API</option><option>Daten-Pipeline &amp; Automatisierung</option></select></div>
+        <div><label for="budgetSelect">Budgetrahmen</label><select id="budgetSelect"><option>5.000 – 15.000 €</option><option>15.000 – 30.000 €</option><option>Individuell nach Scoping</option></select></div>
+        <div><label for="company">Unternehmen (optional)</label><input id="company" autocomplete="organization" placeholder="Unternehmen"></div>
+        <div class="full"><label for="description">Projektbeschreibung</label><textarea id="description" placeholder="Kundenszenario, technischer Kontext, bestehender Stack, Zeitrahmen …" required></textarea></div>
+        <div class="full demo">Demo-Hinweis: Dieses Formular überträgt keine Daten an einen Server. Bitte keine vertraulichen Informationen eingeben.</div>
+        <label class="checkbox full"><input type="checkbox" required><span>Ich bestätige, dass ich die Angaben für diese lokale Demo eingegeben habe. Es findet keine Server-Übertragung statt.</span></label>
+        <div class="full"><button class="btn primary" type="submit">Anfrage lokal prüfen →</button><p id="formMessage" class="note" role="status"></p></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot"><span>© <span id="year"></span> Max Mustermann · Python Engineering &amp; AI Subcontracting</span><div><button data-modal="impressum">Impressum</button><button data-modal="datenschutz">Datenschutz</button></div></div>
+</footer>
+
+<button id="top" aria-label="Zurück nach oben"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg><span>↑</span></button>
+
+<dialog id="impressum"><button class="btn close" style="float:right">Schließen</button><div class="eyebrow">RECHTLICHES</div><h2>Impressum</h2><p><b>Angaben gemäß § 5 DDG</b></p><p>Max Mustermann<br>[Straße und Hausnummer]<br>[PLZ und Ort]<br>Deutschland</p><p>Kontakt: [E-Mail-Adresse]<br>Telefon: [Telefonnummer]</p><p>Umsatzsteuer-ID: [falls vorhanden]</p><p class="note">Vor Veröffentlichung die Platzhalter durch vollständige, zutreffende Angaben ersetzen und die rechtlichen Pflichtangaben prüfen.</p></dialog>
+<dialog id="datenschutz"><button class="btn close" style="float:right">Schließen</button><div class="eyebrow">RECHTLICHES</div><h2>Datenschutz</h2><p>Diese Demo-Seite enthält keine Serveranbindung und überträgt das Kontaktformular nicht. Die Formularprüfung erfolgt lokal im Browser. Canvas-Animation, Navigation, Konfigurator und Interaktionen nutzen ausschließlich integriertes JavaScript.</p><p>Vor Veröffentlichung sind diese Angaben an Hosting, eingesetzte Dienste, tatsächliche Datenverarbeitungen und Kontaktmöglichkeiten anzupassen.</p></dialog>
+
+<script>
+(() => {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Deep-space particles; no external assets or network requests.
+  const canvas = document.getElementById('space'), ctx = canvas.getContext('2d');
+  let w, h, dpr, particles = [];
+  function resize(){
+    dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+    canvas.width = w*dpr; canvas.height = h*dpr; canvas.style.width = w+'px'; canvas.style.height = h+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const count = Math.min(100, Math.floor(w*h/14000));
+    particles = Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,a:Math.random()*.55+.18}));
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<particles.length;i++){
+      const p=particles[i]; if(!reduceMotion){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(165,225,255,${p.a})`;ctx.fill();
+      for(let j=i+1;j<particles.length;j++){const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);if(dist<115){ctx.strokeStyle=`rgba(0,210,255,${.12*(1-dist/115)})`;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
+    }
+    if(!reduceMotion) requestAnimationFrame(draw);
+  }
+  addEventListener('resize',resize);resize();draw();
+
+  // Reveal sections and cards as they enter view.
+  const observer = new IntersectionObserver(entries => entries.forEach(e => {
+    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
+  }),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  // Cursor spotlight and restrained perspective tilt.
+  document.querySelectorAll('.spotlight').forEach(card=>{
+    card.addEventListener('pointermove',e=>{
+      const r=card.getBoundingClientRect();card.style.setProperty('--x',`${e.clientX-r.left}px`);card.style.setProperty('--y',`${e.clientY-r.top}px`);
+      if(card.classList.contains('solution') && !reduceMotion){
+        const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform=`perspective(900px) rotateX(${-y*3}deg) rotateY(${x*3}deg)`;
+      }
+    });
+    card.addEventListener('pointerleave',()=>{if(card.classList.contains('solution'))card.style.transform=''});
+  });
+
+  // HUD modes (RAG / Backend / Automatisierung).
+  const modes={
+    rag:['RAG, Embeddings & API-Anbindung','FastAPI, Async & Clean Code','Git-Übergabe & Deployment'],
+    backend:['Schema, Migrationen & Caching','FastAPI Service-Layer & Auth','Deployment auf Ihrer Infrastruktur'],
+    automation:['Quellsysteme & Datenformate','ETL-Jobs, Scheduling & APIs','Betriebs-Doku & Monitoring']
+  };
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===btn));
+    const m=modes[btn.dataset.mode];document.getElementById('stakeholder').textContent=m[0];document.getElementById('focus').textContent=m[1];document.getElementById('next').textContent=m[2];
+  }));
+
+  // Method terminal.
+  const methodContent=[
+    ['SCOPING & ARCHITEKTUR','Anforderungen, Schnittstellen und Systemgrenzen festlegen.','Gemeinsam schärfen wir Anforderungen, Datenflüsse und Integrationspunkte. Daraus entsteht eine klare Architektur mit dokumentierten Technologie-Entscheidungen — als verlässliche Grundlage für Festpreis und Meilensteine.',['Anforderungen & User Stories definieren','Architektur- & Technologie-Entscheidungen dokumentieren','Arbeitspakete und Meilensteine festlegen']],
+    ['PROTOTYP & DATA-SETUP','Früh validieren statt spät korrigieren.','Wir setzen Datenmodell, Datenquelle und Kernschnittstellen als lauffähigen Prototyp auf. So lassen sich Annahmen zu RAG-Qualität, Datenqualität und Performance real prüfen, bevor der Festpreis final fixiert wird.',['Datenquellen & Schemata aufsetzen','Kern-Pipeline als Proof-of-Concept umsetzen','Ergebnisse und Erkenntnisse gemeinsam bewerten']],
+    ['AGILE ENTWICKLUNG','Iterativ liefern, sichtbar Fortschritt machen.','Die Umsetzung erfolgt in kurzen Sprints direkt in Ihren Git-Repos und Ihrer Toolchain (Jira/Linear). Regressionstests und Code-Reviews sind fester Bestandteil jedes Meilensteins.',['Sprint-Reviews mit klaren Deliverables','Unit- & Integrationstests (Pytest) pro Sprint','Transparente Fortschritts-Dokumentation']],
+    ['ABNAHME & HANDOVER','Saubere Übergabe ohne Wissensverlust.','Zum Abschluss stehen Abnahmetests, vollständige Dokumentation und Deployment. Alle Rechte gehen auf Sie über — Ihr Team kann den Code eigenständig weiterentwickeln.',['Abnahmetests gegen definierte Kriterien','Code-Übergabe inkl. Rechteabtretung','Deployment- & Betriebs-Dokumentation']]
+  ];
+  document.querySelectorAll('.method-tabs button').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.method-tabs button').forEach(b=>b.classList.toggle('active',b===btn));
+    const d=methodContent[Number(btn.dataset.step)];
+    document.getElementById('methodPanel').innerHTML=`<div class="eyebrow">PHASE 0${Number(btn.dataset.step)+1} // ${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p><ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  }));
+
+  // Project scope configurator (unverbindliche Festpreis-Indikation).
+  const euro=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:0}).format(n)+' €';
+  const sizeNodes=document.querySelectorAll('.size-node'),optNodes=document.querySelectorAll('.opt-node');
+  function scopeCalc(){
+    const active=[...sizeNodes].find(n=>n.classList.contains('active'));
+    let lo=+(active?active.dataset.lo:5000), hi=+(active?active.dataset.hi:9000);
+    let wlo=+(active?active.dataset.wlo:2), whi=+(active?active.dataset.whi:4);
+    optNodes.forEach(o=>{
+      if(o.classList.contains('active')){lo+=+o.dataset.lo;hi+=+o.dataset.hi;wlo+=+o.dataset.wlo;whi+=+o.dataset.whi}
+    });
+    const capped=hi>=25000;
+    document.getElementById('scopePrice').textContent=capped
+      ? `ab ${euro(lo)} bis 25.000+ €`
+      : `${euro(lo)} – ${euro(hi)}`;
+    document.getElementById('scopeWeeks').textContent=whi>=12?`${wlo}–12+ Wochen`:`${wlo}–${whi} Wochen`;
+    document.getElementById('scopeSetup').textContent='0 €';
+    document.getElementById('scopeModel').textContent='Festpreis · Meilensteine';
+  }
+  sizeNodes.forEach(n=>n.addEventListener('click',()=>{
+    sizeNodes.forEach(x=>x.classList.toggle('active',x===n));scopeCalc();
+  }));
+  optNodes.forEach(o=>o.addEventListener('click',()=>{
+    o.classList.toggle('active');scopeCalc();
+  }));
+  scopeCalc();
+
+  // Clickable skill nodes (nur Sektion 06 — Konfigurator-Knoten ignorieren).
+  document.querySelectorAll('#erfahrung .node').forEach(n=>n.addEventListener('click',()=>{
+    document.querySelectorAll('#erfahrung .node').forEach(x=>x.classList.toggle('active',x===n));
+    document.getElementById('skillText').textContent=n.dataset.skill;
+  }));
+
+  // Form defaults from CTA links and local-only validation.
+  document.querySelectorAll('.choose').forEach(link=>link.addEventListener('click',()=>{
+    if(link.dataset.cooperation)document.getElementById('cooperationSelect').value=link.dataset.cooperation;
+    if(link.dataset.tech)document.getElementById('techSelect').value=link.dataset.tech;
+  }));
+  document.getElementById('requestForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    document.getElementById('formMessage').textContent=e.currentTarget.checkValidity()
+      ? 'Demo-Prüfung erfolgreich. Es wurden keine Daten übertragen.'
+      : 'Bitte füllen Sie die erforderlichen Felder aus.';
+  });
+
+  // Scroll progress button.
+  const topBtn=document.getElementById('top'), ring=document.querySelector('#top circle');
+  function scrollState(){
+    const max=document.documentElement.scrollHeight-innerHeight, progress=max>0?scrollY/max:0;
+    ring.style.strokeDashoffset=138*(1-progress);topBtn.classList.toggle('show',scrollY>350);
+  }
+  addEventListener('scroll',scrollState,{passive:true});scrollState();
+  topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}));
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Accessible information modals.
+  document.querySelectorAll('[data-modal]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.modal).showModal()));
+  document.querySelectorAll('dialog .close').forEach(btn=>btn.addEventListener('click',()=>btn.closest('dialog').close()));
+  document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+})();
+</script>
+</body>
+</html>
