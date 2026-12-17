@@ -429,10 +429,9 @@ dialog p{color:var(--muted);font-size:.9rem}
     </div>
   </div>
 </section>
-
 <section id="kontakt">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">10 // PROJEKTANFRAGE</div><h2>Projekt anfragen.</h2><p>Skizzieren Sie kurz Ihr Vorhaben und den gewünschten Rahmen. Das Formular dient hier als Demo und versendet keine Daten — nutzen Sie stattdessen E-Mail oder Telefon.</p></div>
+    <div class="section-head reveal"><div class="eyebrow">10 // PROJEKTANFRAGE</div><h2>Projekt anfragen.</h2><p>Skizzieren Sie kurz Ihr Vorhaben und den gewünschten Rahmen — oder kontaktieren Sie mich direkt per E-Mail oder Telefon.</p></div>
     <div class="quick-contact reveal" style="justify-content:center;margin-bottom:22px">
       <a href="mailto:projekte@juergenpeter.eu?subject=Projektanfrage%20-%20Ma%C3%9Fgeschneiderte%20KI-L%C3%B6sung">✉ Direkt E-Mail schreiben</a>
       <a href="tel:+491749423637">☎ Direkt anrufen: +49 174 9423637</a>
@@ -444,13 +443,36 @@ dialog p{color:var(--muted);font-size:.9rem}
         <div><label for="budgetSelect">Budgetrahmen</label><select id="budgetSelect"><option>5.000 – 15.000 €</option><option>15.000 – 30.000 €</option><option>Individuell nach Scoping</option></select></div>
         <div><label for="company">Unternehmen (optional)</label><input id="company" autocomplete="organization" placeholder="Unternehmen"></div>
         <div class="full"><label for="description">Projektbeschreibung</label><textarea id="description" placeholder="Welcher Prozess soll besser werden? Bestehender Stack, Systeme, Zeitrahmen …" required></textarea></div>
-        <label class="checkbox full"><input type="checkbox" required><span>Ich bestätige, dass ich die Angaben für diese lokale Demo eingegeben habe. Es findet keine Server-Übertragung statt.</span></label>
-        <div class="full"><button class="btn primary" type="submit">Anfrage lokal prüfen →</button><p id="formMessage" class="note" role="status"></p></div>
+        <label class="checkbox full"><input type="checkbox" required><span>Ich habe die Datenschutzerklärung zur Kenntnis genommen und bin mit der Kontaktaufnahme einverstanden.</span></label>
+        <div class="full"><button class="btn primary" type="submit">Projektanfrage per E-Mail senden →</button><p id="formMessage" class="note" role="status"></p></div>
       </div>
     </form>
   </div>
 </section>
 </main>
+
+<script>
+document.getElementById('requestForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  e.stopImmediatePropagation();
+
+  const coop = document.getElementById('cooperationSelect').value;
+  const tech = document.getElementById('techSelect').value;
+  const budget = document.getElementById('budgetSelect').value;
+  const company = document.getElementById('company').value.trim() || 'Nicht angegeben';
+  const desc = document.getElementById('description').value.trim();
+
+  const subject = `Projektanfrage: ${tech} (${coop})`;
+  const body = `Hallo Jürgen Peter,\n\nich möchte gerne ein Projekt anfragen:\n\n- Art der Zusammenarbeit: ${coop}\n- Tech-Schwerpunkt: ${tech}\n- Geschätzter Budgetrahmen: ${budget}\n- Unternehmen: ${company}\n\nProjektbeschreibung:\n${desc}\n\nViele Grüße`;
+
+  const msg = document.getElementById('formMessage');
+  if (msg) {
+    msg.textContent = 'Ihr E-Mail-Programm wird mit den vorausgefüllten Projektdaten geöffnet …';
+  }
+
+  window.location.href = `mailto:projekte@juergenpeter.eu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}, true);
+</script>
 
 <footer>
   <div class="wrap foot">
