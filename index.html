@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070a12">
-<meta name="description" content="Senior Python Engineer &amp; IT-Dienstleister für White-Label-Subcontracting: maßgeschneiderte KI-Lösungen, LLM-Integrationen, Daten-Pipelines und Python-Backends. Festpreis nach Vereinbarung, 0 € Setup-Fee.">
-<title>Jürgen Peter — Python Engineering &amp; AI Subcontracting</title>
+<meta name="description" content="Maßgeschneiderte KI-Lösungen, Python-Engineering &amp; Prozessautomatisierung für Unternehmen: AI Voice Agents, individuelle CRM-Systeme, Streamlit-Dashboards, RAG-Pipelines, FastAPI-Backends und n8n-/Make-/Zapier-Automatisierung. 100 % Code-Eigentum, DSGVO-konform &amp; On-Premise möglich.">
+<title>Jürgen Peter — Maßgeschneiderte KI-Lösungen, Python-Engineering &amp; Prozessautomatisierung</title>
+<link rel="preconnect" href="https://fonts.bunny.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800|jetbrains-mono:400,500,700">
 <style>
 :root{
   color-scheme:dark;--bg:#070a12;--panel:rgba(12,17,32,.78);--line:rgba(148,163,184,.17);
   --text:#edf5ff;--muted:#9eacc1;--cyan:#00e5ff;--violet:#8067ff;--green:#10b981;
-  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;--sans:'Inter',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -35,6 +37,12 @@ nav{display:flex;gap:20px;align-items:center;font-size:.82rem;color:#bec9d9}
 nav a:hover,.text-link:hover{color:var(--cyan)}
 .nav-right{display:flex;align-items:center;gap:12px}
 .rate{font:11px var(--mono);color:var(--cyan);white-space:nowrap}
+nav a:hover,.rate:hover{text-decoration:none}
+/* Direkt klickbare Kontakt-Links (E-Mail / Telefon) — prominent & mobil aktiv */
+.contact-link{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid rgba(0,229,255,.35);border-radius:10px;background:#0a1322;transition:.2s;cursor:pointer}
+.contact-link:hover{border-color:#00e5ff;background:#00e5ff14;color:#dffcff;transform:translateY(-1px)}
+.contact-link .ct-ico{font-size:.85rem}
+.rate-flag{font:11px var(--mono);color:#9eacc1;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.04);font-weight:700;font-size:.88rem;cursor:pointer;transition:.2s}
 .btn:hover{transform:translateY(-2px);border-color:rgba(0,229,255,.55)}
 .btn.primary{background:linear-gradient(110deg,#00c9e8,#5f70ff);border-color:transparent;color:#04101b;box-shadow:0 8px 30px #00e5ff26}
@@ -49,6 +57,9 @@ h1{font-size:clamp(2.7rem,6vw,5.5rem);line-height:1.01;letter-spacing:-.055em;ma
 .gradient{background:linear-gradient(100deg,#fff 10%,#a4f6ff 55%,#8195ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{max-width:680px;color:#b4c0d2;font-size:1.08rem}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}
+.quick-contact{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.quick-contact a{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border-radius:10px;border:1px solid rgba(0,229,255,.3);background:#0a1322;color:#dff4ff;font:12px var(--mono);cursor:pointer;transition:.2s}
+.quick-contact a:hover{border-color:#00e5ff;background:#00e5ff12;transform:translateY(-1px)}
 .trust{display:flex;flex-wrap:wrap;gap:16px;color:#b6c4d5;font-size:.82rem}
 .trust span:before{content:"✓";color:var(--green);margin-right:7px}
 .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 #ffffff18,0 24px 70px #0004;overflow:hidden}
@@ -56,7 +67,7 @@ h1{font-size:clamp(2.7rem,6vw,5.5rem);line-height:1.01;letter-spacing:-.055em;ma
 .hud{padding:22px}
 .hud-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px;font:11px var(--mono);color:#c8d5e6}
 .live{display:flex;align-items:center;gap:8px;color:#b7f5db}
-.tabs{display:flex;gap:6px;margin:16px 0}
+.tabs{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
 .tab{border:1px solid var(--line);background:#0a1020;color:var(--muted);padding:8px 10px;border-radius:7px;font:10px var(--mono);cursor:pointer}
 .tab.active{color:var(--cyan);border-color:#00e5ff66;background:#00e5ff0c}
 .pipeline{display:grid;gap:9px}
@@ -67,6 +78,11 @@ h1{font-size:clamp(2.7rem,6vw,5.5rem);line-height:1.01;letter-spacing:-.055em;ma
 .telemetry{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .tile{padding:10px;border:1px solid var(--line);border-radius:8px;color:#aebbd0;font-size:.72rem}
 .tile b{display:block;color:#e1ebf8;font:10px var(--mono);margin-bottom:4px}
+/* Kontakt-Block im Hero (rechte Spalte, oberhalb der HUD-Box) */
+.hero-right{display:grid;gap:16px}
+.contact-block{display:flex;flex-direction:column;gap:10px;padding:16px 18px}
+.contact-block .contact-link{justify-content:flex-start}
+.contact-hint{font:10px var(--mono);color:#9eacc1;letter-spacing:.08em;text-align:right}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
 .kpi{padding:17px;border:1px solid var(--line);border-radius:13px;background:#0b1120b8}
 .kpi b{display:block;color:var(--cyan);font:700 1.25rem var(--mono)}.kpi span{font-size:.78rem;color:var(--muted)}
@@ -75,10 +91,15 @@ h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.08;letter-spacing:-.04em;margi
 .section-head p{color:var(--muted)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.service,.solution,.method,.skill-panel,.calc,.form-card,.compare-wrap{padding:23px}
-.service h3,.solution h3{margin:10px 0 7px;font-size:1.1rem}
-.service p,.solution p{color:var(--muted);font-size:.9rem}
+.service,.solution,.method,.skill-panel,.calc,.form-card,.compare-wrap,.platform,.hybrid{padding:23px}
+.service h3,.solution h3,.platform h3,.hybrid h3{margin:10px 0 7px;font-size:1.1rem}
+.service p,.solution p,.platform p,.hybrid p{color:var(--muted);font-size:.9rem}
 .icon{width:42px;height:42px;border:1px solid #00e5ff44;color:var(--cyan);display:grid;place-items:center;border-radius:12px;background:#00e5ff0c;font:18px var(--mono)}
+.platform{min-height:280px;transform-style:preserve-3d;transition:transform .18s,border-color .2s}
+.platform:hover{border-color:#00e5ff55}
+.platform:after{content:"";position:absolute;right:12px;top:9px;width:24px;height:24px;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan);opacity:.65}
+.platform-badge{display:inline-block;font:9px var(--mono);letter-spacing:.08em;color:#04101b;background:linear-gradient(110deg,#00c9e8,#5f70ff);border-radius:5px;padding:4px 8px;margin-top:12px;font-weight:700}
+.badge-selfhost{color:#b7f5db;background:rgba(16,185,129,.16);border:1px solid #10b98166}
 .text-link{display:inline-block;margin-top:12px;color:var(--cyan);font-size:.82rem}
 .solution{min-height:270px;transform-style:preserve-3d;transition:transform .18s,border-color .2s}
 .solution:hover{border-color:#00e5ff55}
@@ -128,6 +149,8 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
 footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
 .foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 footer button{background:none;border:0;color:#b9c9da;cursor:pointer;padding:0 0 0 14px}
+.foot-contact a{color:#dff4ff;border:1px solid rgba(0,229,255,.3);border-radius:8px;padding:7px 11px;font:11px var(--mono);transition:.2s}
+.foot-contact a:hover{border-color:#00e5ff;color:var(--cyan)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s,transform .65s}
 .reveal.visible{opacity:1;transform:none}
 #top{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border:0;border-radius:50%;background:#0c1424;color:var(--cyan);display:grid;place-items:center;z-index:25;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
@@ -139,7 +162,15 @@ dialog{color:var(--text);background:#0c1220;border:1px solid var(--line);border-
 dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
 dialog p{color:var(--muted);font-size:.9rem}
 @media(max-width:900px){nav{display:none}.hero-grid,.calc-grid,.skill-layout{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.wrap{width:min(100% - 28px,1160px)}section{padding:64px 0}.hero{padding-top:50px}.grid3,.grid2,.timeline{grid-template-columns:1fr}.terminal{grid-template-columns:1fr}.method-tabs{grid-template-columns:1fr 1fr}.rate{display:none}.kpis{gap:8px}.kpi{padding:13px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.telemetry{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){
+  .wrap{width:min(100% - 28px,1160px)}section{padding:64px 0}.hero{padding-top:50px}
+  .grid3,.grid2,.timeline{grid-template-columns:1fr}.terminal{grid-template-columns:1fr}
+  .method-tabs{grid-template-columns:1fr 1fr}.rate-flag{display:none}.kpis{gap:8px}.kpi{padding:13px}
+  .form-grid{grid-template-columns:1fr}.full{grid-column:auto}.telemetry{grid-template-columns:1fr 1fr}
+  .nav{min-height:auto;flex-wrap:wrap;padding:10px 0;row-gap:10px}
+  .nav-right{flex-wrap:wrap;justify-content:center;width:100%}
+  .contact-link{padding:9px 11px;font-size:11px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -150,12 +181,14 @@ dialog p{color:var(--muted);font-size:.9rem}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#start">Jürgen Peter<small>// PYTHON ENGINEERING &amp; AI SUBCONTRACTING</small></a>
+    <a class="brand" href="#start">Jürgen Peter<small>// PYTHON ENGINEERING &amp; KI-LÖSUNGEN</small></a>
     <nav aria-label="Hauptnavigation">
-      <a href="#leistungen">Leistungen</a><a href="#stack">Tech-Stack</a><a href="#vergleich">Modellvergleich</a>
-      <a href="#kalkulator">Projekt-Kalkulator</a><a href="#methodik">Methodik</a><a href="#faq">FAQ</a>
+      <a href="#leistungen">Leistungen</a><a href="#stack">Tech-Stack</a><a href="#automatisierung">Automatisierung</a>
+      <a href="#vergleich">Modellvergleich</a><a href="#kalkulator">Projekt-Kalkulator</a><a href="#methodik">Methodik</a><a href="#faq">FAQ</a>
     </nav>
-    <div class="nav-right"><span class="rate">FESTPREIS NACH VEREINBARUNG</span><a class="btn primary" href="#kontakt"><i class="status"></i> Projekt anfragen</a></div>
+    <div class="nav-right">
+      <a class="btn primary" href="#kontakt"><i class="status"></i> Projekt anfragen</a>
+    </div>
   </div>
 </header>
 
@@ -163,64 +196,113 @@ dialog p{color:var(--muted);font-size:.9rem}
 <section class="hero wrap">
   <div class="hero-grid">
     <div class="reveal">
-      <div class="pill"><i class="status"></i> SENIOR PYTHON ENGINEER · WHITE-LABEL SUBCONTRACTING · KEIN RECRUITING-ENGPASS</div>
-      <h1 class="gradient">Produktive Python- &amp; KI-Architekturen für Ihre Kundenprojekte — ohne Recruiting-Engpass.</h1>
-      <p class="lead">Ich unterstütze Softwarehäuser, IT-Systemhäuser und KI-Agenturen im White-Label-Subcontracting: von der RAG-Pipeline über LLM-Integrationen bis zum skalierbaren FastAPI-Backend — auf Wunsch vollständig unter Ihrer Marke und DSGVO-konform.</p>
+      <div class="pill"><i class="status"></i> SENIOR PYTHON ENGINEER · MAẞGESCHNEIDERTE KI-LÖSUNGEN FÜR UNTERNEHMEN</div>
+      <h1 class="gradient">Maßgeschneiderte KI-Lösungen, Python-Engineering &amp; Prozessautomatisierung für Ihr Unternehmen.</h1>
+      <p class="lead">Sie kaufen keine Software von der Stange — Sie bekommen Lösungen, die exakt in Ihre Prozesse passen. Ich entwickle für KMU, Mittelstand und Fachabteilungen: AI Voice Agents für 24/7-Erreichbarkeit, individuelle CRM-Systeme ohne monatliche Lizenzkosten pro Nutzer, Streamlit-Dashboards für datenbasierte Entscheidungen sowie RAG-Pipelines, Python-Backends und Workflow-Automatisierung — datenschutzkonform (DSGVO / On-Premise), mit messbarem Effizienzgewinn und vollen Eigentumsrechten an Ihrer Software.</p>
       <div class="actions"><a class="btn primary" href="#kontakt">Projekt Festpreis anfragen →</a><a class="btn" href="#kalkulator">Projekt-Umfang konfigurieren</a></div>
-      <div class="trust"><span>0 € Setup-Fee</span><span>Festpreis-Garantie</span><span>100 % White-Label &amp; NDA</span></div>
+      <div class="trust"><span>0 € Setup-Fee</span><span>100 % Code-Eigentum</span><span>DSGVO &amp; On-Premise</span><span>Festpreis-Garantie</span></div>
     </div>
-    <div class="card spotlight hud reveal">
-      <div class="hud-head"><span>DEV PIPELINE // LIVE HUD</span><span class="live"><i class="status"></i><span id="hudStatus">STATUS: AKTIV</span></span></div>
-      <div class="tabs" role="tablist">
-        <button class="tab active" data-mode="rag">KI &amp; RAG-PIPELINE</button><button class="tab" data-mode="backend">BACKEND &amp; API</button><button class="tab" data-mode="automation">AUTOMATISIERUNG</button>
+    <div class="hero-right">
+      <div class="card spotlight hud contact-block reveal">
+        <a class="rate contact-link" href="mailto:projekte@juergenpeter.eu?subject=Projektanfrage%20-%20Ma%C3%9Fgeschneiderte%20KI-L%C3%B6sung" aria-label="E-Mail an projekte@juergenpeter.eu schreiben"><span class="ct-ico">✉</span> projekte@juergenpeter.eu</a>
+        <a class="rate contact-link" href="tel:+491749423637" aria-label="Jürgen Peter anrufen: +49 174 9423637"><span class="ct-ico">☎</span> +49 174 9423637</a>
+        <span class="contact-hint">DIREKTER KONTAKT · FESTPREIS NACH VEREINBARUNG</span>
       </div>
-      <div class="pipeline">
-        <div class="stage"><span class="num">01</span><b>ARCHITEKTUR &amp; SCOPING</b><small>Anforderungen &amp; Schnittstellen</small></div>
-        <div class="stage"><span class="num">02</span><b>DATEN &amp; LLM-PIPELINE</b><small id="stakeholder">RAG, Embeddings &amp; API-Anbindung</small></div>
-        <div class="stage"><span class="num">03</span><b>PYTHON BACKEND</b><small id="focus">FastAPI, Async &amp; Clean Code</small></div>
-        <div class="stage"><span class="num">04</span><b>TESTING &amp; SECURITY</b><small>Unit-Tests, DSGVO &amp; On-Premise/Cloud</small></div>
-        <div class="stage"><span class="num">05</span><b>HANDOVER &amp; DOKU</b><small id="next">Git-Übergabe &amp; Deployment</small></div>
-      </div>
-      <div class="telemetry">
-        <div class="tile"><b>FOKUS</b>Python &amp; KI-Engineering</div><div class="tile"><b>STACK</b>FastAPI · LangChain · pgvector</div>
-        <div class="tile"><b>ANSATZ</b>Clean Code &amp; Agile Sprints</div><div class="tile"><b>ERGEBNIS</b>Getesteter Code &amp; dokumentierte Übergabe</div>
+      <div class="card spotlight hud reveal">
+        <div class="hud-head"><span>DEV PIPELINE // LIVE HUD</span><span class="live"><i class="status"></i><span id="hudStatus">STATUS: AKTIV</span></span></div>
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-mode="rag">KI &amp; RAG-PIPELINE</button><button class="tab" data-mode="voice">AI VOICE &amp; CRM</button><button class="tab" data-mode="backend">BACKEND &amp; APPS</button><button class="tab" data-mode="automation">AUTOMATISIERUNG</button>
+        </div>
+        <div class="pipeline">
+          <div class="stage"><span class="num">01</span><b>ANALYSE &amp; SCOPING</b><small>Prozesse &amp; Schnittstellen</small></div>
+          <div class="stage"><span class="num">02</span><b>KI-PIPELINE</b><small id="stakeholder">RAG, Embeddings &amp; Dokumenten-KI</small></div>
+          <div class="stage"><span class="num">03</span><b>PYTHON BACKEND &amp; APPS</b><small id="focus">FastAPI, Vektor-DB &amp; API-Anbindung</small></div>
+          <div class="stage"><span class="num">04</span><b>TESTING &amp; DSGVO</b><small>Unit-Tests, On-Premise / EU-Cloud</small></div>
+          <div class="stage"><span class="num">05</span><b>HANDOVER &amp; DOKU</b><small>100 % Code-Eigentum &amp; Deployment</small></div>
+        </div>
+        <div class="telemetry">
+          <div class="tile"><b>LEISTUNGEN</b>Voice-KI · CRM · Dashboards · RAG</div><div class="tile"><b>STACK</b>FastAPI · Streamlit · n8n · LLMs</div>
+          <div class="tile"><b>ANSATZ</b>Clean Code &amp; Agile Sprints</div><div class="tile"><b>ERGEBNIS</b>100 % Code-Eigentum &amp; DSGVO-Sicherheit</div>
+        </div>
       </div>
     </div>
   </div>
   <div class="kpis reveal">
     <div class="kpi"><b>PYTHON &amp; AI</b><span>Spezialisierter Technologie-Fokus</span></div>
     <div class="kpi"><b>FESTPREIS</b><span>Planbare Projekt-Budgets</span></div>
-    <div class="kpi"><b>WHITE-LABEL</b><span>Nahtlose Team-Integration</span></div>
-    <div class="kpi"><b>SOFORT STARTKLAR</b><span>Kein langes Onboarding</span></div>
+    <div class="kpi"><b>100 % EIGENTUM</b><span>Volle Rechte an Ihrer Software</span></div>
+    <div class="kpi"><b>DSGVO-KONFORM</b><span>On-Premise &amp; EU-Hosting</span></div>
   </div>
 </section>
 
 <section id="leistungen">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">01 // LEISTUNGEN</div><h2>Maßgeschneiderte KI-Lösungen &amp; Python-Backends — umgesetzt in Ihrem Auftrag.</h2></div>
+    <div class="section-head reveal"><div class="eyebrow">01 // LEISTUNGEN</div><h2>Individuelle KI-Lösungen, die Ihre Prozesse schneller machen.</h2><p>Vom ersten Gespräch bis zum produktiven System: jede Lösung wird exakt auf Ihre Abläufe, Ihre Systeme und Ihre Datenschutzanforderungen zugeschnitten.</p></div>
     <div class="grid3">
-      <article class="card spotlight service reveal"><div class="icon">↗</div><h3>White-Label Subcontracting für Agenturen &amp; Systemhäuser</h3><p>Übernahme kompletter Arbeitspakete im Kundenauftrag unter NDA — mit direkter Integration in Ihre bestehenden Git-Repos und Projektmanagement (Jira/Linear). Ihr Kunde sieht Ihr Team, Sie bekommen zuverlässige Umsetzungskapazität.</p><a class="text-link choose" href="#kontakt" data-cooperation="White-Label Subcontracting">Zusammenarbeit im Formular wählen →</a></article>
-      <article class="card spotlight service reveal"><div class="icon">⌘</div><h3>Maßgeschneiderte KI- &amp; LLM-Systeme</h3><p>Entwicklung produktiver RAG-Pipelines, Multi-Agent-Workflows und Dokumentenanalysen — inklusive lokaler bzw. DSGVO-konformer KI-Modelle (Ollama/vLLM) für sensible Kundendaten.</p><a class="text-link choose" href="#kontakt" data-tech="KI & LLM-Integration">Schwerpunkt im Formular wählen →</a></article>
-      <article class="card spotlight service reveal"><div class="icon">⟲</div><h3>Python-Backends &amp; Daten-Automatisierung</h3><p>Bau performanter APIs, ETL-Datenstrecken und ERP-/CRM-Schnittstellen — zur Ablösung manueller Prozesse und als solides Fundament für Ihre Kundenprojekte.</p><a class="text-link choose" href="#kontakt" data-tech="Daten-Pipeline & Automatisierung">Schwerpunkt im Formular wählen →</a></article>
+
+<article class="card spotlight service reveal"><div class="icon">☏</div><h3>AI Voice Agents &amp; Telefon-KI</h3><p>Intelligente Sprachassistenten für Kundenservice, Terminvereinbarung, Inbound-/Outbound-Qualifizierung und 24/7-Erreichbarkeit — mit direkter Anbindung an Kalender und CRM. Ihr Telefon wird vom Kostenfaktor zum produktiven Mitarbeiter.</p><a class="text-link choose" href="#kontakt" data-cooperation="Maßgeschneiderte KI-Lösung" data-tech="AI Voice Agent">Dieses Projekt anfragen →</a></article>
+
+<article class="card spotlight service reveal"><div class="icon">⌂</div><h3>Maßgeschneiderte CRM-Systeme &amp; Kundenportale</h3><p>Individuelle, schlanke CRM-Lösungen exakt für Ihre Vertriebs- und Serviceprozesse — ohne teure monatliche Lizenzkosten pro Nutzer und ohne Anpassungen nur im Rahmen der Standard-Produktlogik. Ihre Daten bleiben Ihre Daten, das System gehört Ihnen.</p><a class="text-link choose" href="#kontakt" data-cooperation="Maßgeschneiderte KI-Lösung" data-tech="Streamlit-Dashboard / Custom CRM">Dieses Projekt anfragen →</a></article>
+
+<article class="card spotlight service reveal"><div class="icon">▦</div><h3>Interne Tools &amp; Streamlit-Dashboards</h3><p>Interaktive Daten-Apps, KPI-Dashboards, Management-Cockpits und interne KI-Tools auf Basis von Python &amp; Streamlit — für schnelle, datenbasierte Entscheidungen statt wöchentlicher Excel-Manualarbeit.</p><a class="text-link choose" href="#kontakt" data-cooperation="Maßgeschneiderte KI-Lösung" data-tech="Streamlit-Dashboard / Custom CRM">Dieses Projekt anfragen →</a></article>
+
+<article class="card spotlight service reveal"><div class="icon">⌘</div><h3>RAG-Pipelines &amp; Dokumenten-KI</h3><p>Produktive Retrieval-Pipelines, Multi-Agent-Workflows und Dokumentenanalysen — inklusive lokaler bzw. DSGVO-konformer KI-Modelle (Ollama/vLLM) für sensible Unternehmensdaten. Wissen aus Rechnungen, Verträgen und Tickets wird abfragbar.</p><a class="text-link choose" href="#kontakt" data-cooperation="Maßgeschneiderte KI-Lösung" data-tech="KI &amp; LLM-Integration">Dieses Projekt anfragen →</a></article>
+
+<article class="card spotlight service reveal"><div class="icon">⌇</div><h3>Python-Backends &amp; APIs</h3><p>Performante, typsichere FastAPI-Backends, ETL-Datenstrecken und ERP-/CRM-Schnittstellen — als solides Fundament für Ihre individuellen Anwendungen, sauber dokumentiert und mit vollständiger Rechteabtretung bei Abnahme.</p><a class="text-link choose" href="#kontakt" data-cooperation="Festpreis-Projekt" data-tech="Python Backend / API">Dieses Projekt anfragen →</a></article>
+
+<article class="card spotlight service reveal"><div class="icon">⟲</div><h3>Workflow-Automatisierung mit n8n, Make &amp; Zapier</h3><p>Produktionsreife Automatisierungs-Workflows, die manuelle Doppelerfassungen und Copy-Paste zwischen Systemen ablösen — vom Lead-Routing bis zur KI-gestützten Dokumentenverarbeitung, konzipiert für Betrieb, Monitoring und Ausfallsicherheit.</p><a class="text-link choose" href="#kontakt" data-cooperation="Prozessautomatisierung" data-tech="n8n / Make / Zapier Automatisierung">Dieses Projekt anfragen →</a></article>
     </div>
+  </div>
+</section>
+
+<section id="automatisierung">
+  <div class="wrap">
+    <div class="section-head reveal"><div class="eyebrow">02 // USE-CASES: N8N · MAKE · ZAPIER · TELEFON-KI</div><h2>Plattform-Automatisierung, die jeden Tag zuverlässig läuft.</h2>
+    <p>Ihr Team will keine manuellen Doppelerfassungen, kein Copy-Paste zwischen Systemen und keine Todo-Listen voller Routineaufgaben. Ich baue produktionsreife Automatisierungs-Workflows mit n8n, Make und Zapier — vom einfachen Lead-Routing bis zur KI-gestützten Dokumentenverarbeitung, konzipiert für Betrieb, Monitoring und Ausfallsicherheit in Ihrer Systemlandschaft.</p></div>
+    <div class="grid3">
+      <article class="card spotlight platform reveal"><div class="icon">⚙</div><div class="eyebrow">USE-CASE 01 // SELBST-HOSTBAR &amp; OPEN SOURCE</div><h3>n8n — Workflows mit vollem Datenkontrollbereich</h3><p>Meine erste Empfehlung, wenn Datenschutz und Komplexität zählen: selbst gehostet bleibt jeder Datenstrom in Ihrer eigenen Infrastruktur — ideal für DSGVO-sensitive Prozesse. Eigene Nodes in Python/TypeScript, KI-Agent-Nodes für LLM-Workflows und versionierte Workflows inklusive Fehler-Handling.</p><div class="chips"><span class="chip">Self-Hosted / Docker</span><span class="chip">DSGVO-konform</span><span class="chip">Eigene Python-Nodes</span><span class="chip">KI-Agent-Nodes</span><span class="chip">Webhooks &amp; REST</span><span class="chip">Versionierung</span></div><span class="platform-badge badge-selfhost">BESTE WAHL FÜR DATENSCHUTZ &amp; KI</span><a class="text-link choose" href="#kontakt" data-cooperation="Prozessautomatisierung" data-tech="n8n / Make / Zapier Automatisierung">n8n-Projekt anfragen →</a></article>
+      <article class="card spotlight platform reveal"><div class="icon">▶</div><div class="eyebrow">USE-CASE 02 // VISUELLE MEGA-AUTOMATISIERUNG</div><h3>Make (ehem. Integromat) — komplexe Szenarien visuell gebaut</h3><p>Wenn viele Systeme, Router und Fehlerzweige ineinandergreifen: Make bietet die mächtigste visuelle Ordnung für Multi-Step-Szenarien. Ideal für Unternehmen mit gewachsenen Prozesslandschaften und teamfähigem Betrieb mit klaren Operationen-Budgets.</p><div class="chips"><span class="chip">EU-Rechenzentren</span><span class="chip">Szenario-Routing</span><span class="chip">Iteratoren &amp; Aggregatoren</span><span class="chip">Error-Handler</span><span class="chip">HTTP-Modul</span><span class="chip">Kostentransparenz pro Run</span></div><span class="platform-badge">BESTE WAHL FÜR KOMPLEXE SZENARIEN</span><a class="text-link choose" href="#kontakt" data-cooperation="Prozessautomatisierung" data-tech="n8n / Make / Zapier Automatisierung">Make-Projekt anfragen →</a></article>
+      <article class="card spotlight platform reveal"><div class="icon">⚡</div><div class="eyebrow">USE-CASE 03 // SCHNELLSTART &amp; APP-BREITE</div><h3>Zapier — breiteste App-Anbindung &amp; schnellster Start</h3><p>Wenn Geschwindigkeit zählt und Standard-Apps verbunden werden müssen: über tausende direkte Integrationen, Multi-Step-Zaps, Pfade und Formatter. Perfekt für Unternehmen, die ohne lange Einführung schnell sichtbare Automatisierungserfolge brauchen.</p><div class="chips"><span class="chip">7.000+ Apps</span><span class="chip">Multi-Step-Zaps</span><span class="chip">Paths &amp; Filter</span><span class="chip">Formatter</span><span class="chip">Code-Modul (Python/JS)</span><span class="chip">Team-Accounts</span></div><span class="platform-badge">BESTE WAHL FÜR SCHNELLEN START</span><a class="text-link choose" href="#kontakt" data-cooperation="Prozessautomatisierung" data-tech="n8n / Make / Zapier Automatisierung">Zapier-Projekt anfragen →</a></article>
+    </div>
+    <div class="grid2" style="margin-top:15px">
+      <article class="card spotlight hybrid reveal"><div class="icon">⧉</div><div class="eyebrow">HYBRID-ANSATZ // BEST OF BOTH WORLDS</div><h3>Python-Backend + n8n-Automatisierung kombiniert</h3><p>Standard-Connectoren erledigen, was sie am besten können — und überall dort, wo die Logik zu individuell für Ihr Unternehmen ist, liefert ein schlankes, individuell gebautes Python/FastAPI-Backend (oder ein eigener n8n-Node in TypeScript) die fehlenden Puzzlesteine. Das Ergebnis: Automatisierung, die an den Grenzen von No-Code nicht endet.</p><div class="chips"><span class="chip">Custom REST-Endpoints</span><span class="chip">Eigene n8n-Nodes</span><span class="chip">Externe AI-Steps (OpenAI/Anthropic/Ollama)</span><span class="chip">Queueing &amp; Retries</span></div><a class="text-link choose" href="#kontakt" data-cooperation="Prozessautomatisierung" data-tech="n8n / Make / Zapier Automatisierung">Hybrid-Architektur besprechen →</a></article>
+      <article class="card spotlight hybrid reveal"><div class="icon">✓</div><div class="eyebrow">TYPISCHE USE-CASES // WAS WIRKLICH GEFRAGT IST</div><h3>Bewährte Automatisierungsszenarien für Unternehmen</h3><p>Lead-Routing zwischen Website, CRM und Sales, automatisierte Rechnungs- &amp; Belegerkennung mit KI, Reporting-Syncs zwischen Shop, Warenwirtschaft und BI, KI-gestützte E-Mail-Triage und Dokumentenklassifikation — ergänzt durch Telefon-KI für Terminvereinbarung und Qualifizierung rund um die Uhr.</p><div class="chips"><span class="chip">Lead-Enrichment</span><span class="chip">Rechnungs-OCR</span><span class="chip">Shop → ERP-Sync</span><span class="chip">Telefon-KI 24/7</span><span class="chip">KI-E-Mail-Triage</span><span class="chip">Dokumenten-Klassifikation</span><span class="chip">Reporting-Jobs</span><span class="chip">Onboarding-Strecken</span></div></article>
+    </div>
+    <div class="card compare-wrap reveal" style="margin-top:15px"><table>
+      <thead><tr><th>Kriterium</th><th>n8n (self-hosted)</th>
+
+
+
+<th>n8n Cloud</th><th>Make</th><th>Zapier</th></tr></thead>
+      <tbody>
+        <tr><td>Datenschutz / DSGVO</td><td>Vollständige Kontrolle — Daten bleiben im eigenen Kontrollbereich</td><td>EU-Region verfügbar</td><td>EU-Rechenzentren</td><td>US-Cloud, DPA möglich</td></tr>
+        <tr><td>Preismodell</td><td>Keine Lizenzkosten unter der Fair-Code-Lizenz</td><td>Monatliches Abo</td><td>Operations-basiert</td><td>Task-basiert</td></tr>
+        <tr><td>Komplexität / Custom-Code</td><td>Sehr hoch — eigene Nodes, Python, KI-Agenten</td><td>Sehr hoch</td><td>Hoch — visuelles Routing</td><td>Mittel — Code-Module als Ergänzung</td></tr>
+        <tr><td>KI-Workflow-Tauglichkeit</td><td>Erstklassig (AI-Agent-Nodes, LLM-Chains)</td><td>Erstklassig</td><td>Gut (AI-Module)</td><td>Gut (AI-Steps)</td></tr>
+        <tr><td>Empfohlen für</td><td>Sensible Daten, KI-Pipelines, Hybride Backends</td><td>Teams ohne Hosting-Affinität</td><td>Prozesse mit vielen Verzweigungen</td><td>Schnelle Standard-Integrationen</td></tr>
+        <tr><td>Betrieb &amp; Monitoring</td><td>Docker-Setup, Executions-Log, Healthchecks</td><td>Managed</td><td>Run-Historie &amp; Szenario-Diagnose</td><td>Task-Historie &amp; Zap-Alerts</td></tr>
+      </tbody></table><p class="note">Sachlicher Plattformvergleich anhand typischer Projekte. Die richtige Wahl hängt von Ihrer Datenlage, Ihren Compliance-Anforderungen und Ihrer bestehenden Toolchain ab — geklärt im kostenlosen Scoping-Call.</p></div>
+    <p class="note reveal">Rundum-sorglos-Paket: Setup in Ihrer Infrastruktur, Übergabe-Dokumentation, Schulung Ihrer Mitarbeitenden und optional laufender Betrieb im Wartungsmodus.</p>
   </div>
 </section>
 
 <section id="stack">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">02 // TECH-STACK &amp; PORTFOLIO-KOMPETENZ</div><h2>Technologie-Expertise, die in Produktion besteht.</h2><p>Vom Prototyp bis zur skalierbaren Lösung: erprobte Python- und KI-Werkzeuge, sauber integriert in Ihre Systemlandschaft.</p></div>
+    <div class="section-head reveal"><div class="eyebrow">03 // TECH-STACK &amp; PORTFOLIO-KOMPETENZ</div><h2>Technologie-Expertise, die in Produktion besteht.</h2><p>Vom Prototyp bis zur skalierbaren Lösung: erprobte Python- und KI-Werkzeuge, sauber integriert in Ihre bestehende Systemlandschaft.</p></div>
     <div class="grid2">
       <article class="card spotlight solution reveal"><div class="icon">⌁</div><div class="eyebrow">01 // CORE PYTHON &amp; BACKEND</div><h3>Python-Backends &amp; APIs</h3><p>Performante, typsichere Services mit klarer Struktur und sauberer Fehlerbehandlung.</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">Django</span><span class="chip">Pydantic</span><span class="chip">AsyncIO</span><span class="chip">REST &amp; GraphQL APIs</span><span class="chip">Docker</span><span class="chip">Linux</span></div><a class="text-link choose" href="#kontakt" data-tech="Python Backend / API">Diesen Schwerpunkt besprechen →</a></article>
-      <article class="card spotlight solution reveal"><div class="icon">▦</div><div class="eyebrow">02 // GENERATIVE AI &amp; LLMS</div><h3>Generative KI &amp; LLM-Integrationen</h3><p>Produktive RAG-Systeme und LLM-Workflows — auch On-Premise und DSGVO-konform.</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LlamaIndex</span><span class="chip">OpenAI / Anthropic APIs</span><span class="chip">Ollama / vLLM (On-Premise)</span><span class="chip">Vektordatenbanken (Qdrant)</span><span class="chip">pgvector</span></div><a class="text-link choose" href="#kontakt" data-tech="KI & LLM-Integration">Diesen Schwerpunkt besprechen →</a></article>
-      <article class="card spotlight solution reveal"><div class="icon">◇</div><div class="eyebrow">03 // DATA ENGINEERING &amp; ETL</div><h3>Daten-Pipelines &amp; Extraktion</h3><p>Robuste Datenstrecken von der Quelle bis ins berichtsfähige Zielsystem.</p><div class="chips"><span class="chip">Pandas</span><span class="chip">Polars</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Web-Scraping</span><span class="chip">Dokumenten- &amp; PDF-Extraktion (OCR)</span></div><a class="text-link choose" href="#kontakt" data-tech="Daten-Pipeline & Automatisierung">Diesen Schwerpunkt besprechen →</a></article>
-      <article class="card spotlight solution reveal"><div class="icon">✳</div><div class="eyebrow">04 // SECURITY, DSGVO &amp; DEPLOYMENT</div><h3>Sicherheit, Datenschutz &amp; Betrieb</h3><p>Reproduzierbare Deployments und geprüfter Code — regulatorisch sauber aufgesetzt.</p><div class="chips"><span class="chip">CI/CD (GitHub Actions / GitLab)</span><span class="chip">DSGVO-konforme Datenverarbeitung</span><span class="chip">EU AI Act Readiness</span><span class="chip">Unit- &amp; Integration-Testing (Pytest)</span></div><a class="text-link choose" href="#kontakt" data-tech="Python Backend / API">Diesen Schwerpunkt besprechen →</a></article>
+      <article class="card spotlight solution reveal"><div class="icon">▦</div><div class="eyebrow">02 // GENERATIVE AI &amp; LLMS</div><h3>Generative KI, RAG &amp; AI Voice Agents</h3><p>Produktive RAG-Systeme, Dokumenten-KI und Sprachassistenten — auch On-Premise und DSGVO-konform.</p><div class="chips"><span class="chip">LangChain</span><span class="chip">LlamaIndex</span><span class="chip">Voice Agents / Telefon-KI</span><span class="chip">STT &amp; TTS-Integration</span><span class="chip">Ollama / vLLM (On-Premise)</span><span class="chip">Qdrant / pgvector</span></div><a class="text-link choose" href="#kontakt" data-tech="AI Voice Agent">Diesen Schwerpunkt besprechen →</a></article>
+      <article class="card spotlight solution reveal"><div class="icon">▤</div><div class="eyebrow">03 // INTERNE APPS &amp; CRM</div><h3>Streamlit-Dashboards &amp; Custom-CRM</h3><p>Interaktive Daten-Apps, KPI-Cockpits und schlanke Kundenportale — maßgeschneidert statt von der Stange.</p><div class="chips"><span class="chip">Streamlit</span><span class="chip">KPI-Dashboards</span><span class="chip">Management-Cockpits</span><span class="chip">Individuelle CRM-Systeme</span><span class="chip">Kundenportale</span><span class="chip">Plotly / Altair</span></div><a class="text-link choose" href="#kontakt" data-tech="Streamlit-Dashboard / Custom CRM">Diesen Schwerpunkt besprechen →</a></article>
+      <article class="card spotlight solution reveal"><div class="icon">◇</div><div class="eyebrow">04 // DATA ENGINEERING &amp; AUTOMATISIERUNG</div><h3>Daten-Pipelines &amp; Workflow-Automatisierung</h3><p>Robuste Datenstrecken und produktionsreife Automatisierung — von der Quelle bis ins berichtsfähige Zielsystem.</p><div class="chips"><span class="chip">Pandas</span><span class="chip">Polars</span><span class="chip">PostgreSQL &amp; Redis</span><span class="chip">n8n / Make / Zapier</span><span class="chip">Web-Scraping</span><span class="chip">Dokumenten- &amp; PDF-Extraktion (OCR)</span></div><a class="text-link choose" href="#kontakt" data-tech="Daten-Pipeline &amp; Automatisierung">Diesen Schwerpunkt besprechen →</a></article>
+      <article class="card spotlight solution reveal"><div class="icon">✳</div><div class="eyebrow">05 // SECURITY, DSGVO &amp; DEPLOYMENT</div><h3>Sicherheit, Datenschutz &amp; Betrieb</h3><p>Reproduzierbare Deployments und geprüfter Code — regulatorisch sauber aufgesetzt.</p><div class="chips"><span class="chip">CI/CD (GitHub Actions / GitLab)</span><span class="chip">DSGVO-konforme Datenverarbeitung</span><span class="chip">EU AI Act Readiness</span><span class="chip">On-Premise-Hosting</span><span class="chip">Unit- &amp; Integration-Testing (Pytest)</span></div><a class="text-link choose" href="#kontakt" data-tech="On-Premise / DSGVO-Setup">Diesen Schwerpunkt besprechen →</a></article>
+      <article class="card spotlight solution reveal"><div class="icon">⇄</div><div class="eyebrow">06 // INTEGRATION IN IHRE SYSTEME</div><h3>Schnittstellen zu Ihren Bestandssystemen</h3><p>Neue Lösungen werten aus, was Sie bereits einsetzen: Anbindung an ERP, Warenwirtschaft, Kalender, Telefonie und bestehende Datenbanken.</p><div class="chips"><span class="chip">ERP-Schnittstellen</span><span class="chip">Kalender &amp; Exchange</span><span class="chip">Telefonie / SIP-Trunk</span><span class="chip">REST-Webservices</span><span class="chip">SQL-Datenbanken</span><span class="chip">Office 365 / Google Workspace</span></div><a class="text-link choose" href="#kontakt" data-tech="ERP-/CRM-API-Anbindung">Diesen Schwerpunkt besprechen →</a></article>
     </div>
   </div>
 </section>
 
 <section id="methodik">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">03 // OPERATIVE METHODIK</div><h2>Struktur statt Zufall in der Software-Entwicklung.</h2></div>
+    <div class="section-head reveal"><div class="eyebrow">04 // OPERATIVE METHODIK</div><h2>Struktur statt Zufall in der Software-Entwicklung.</h2></div>
     <div class="terminal reveal">
       <div class="method-tabs">
         <button class="active" data-step="0">01 SCOPING &amp; ARCHITEKTUR</button><button data-step="1">02 PROTOTYP &amp; DATA-SETUP</button>
@@ -233,29 +315,31 @@ dialog p{color:var(--muted);font-size:.9rem}
 
 <section id="vergleich">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">04 // MODELLVERGLEICH</div><h2>Warum Festpreis-Subcontracting die kalkulierbarste Option ist.</h2></div>
+    <div class="section-head reveal"><div class="eyebrow">05 // MODELLVERGLEICH</div><h2>Warum ein Festpreis-Projekt mit mir die kalkulierbarste Option ist.</h2><p>Aus Sicht Ihres Unternehmens verglichen: drei typische Wege zur individuellen Software — und die direkte Zusammenarbeit mit mir.</p></div>
     <div class="card compare-wrap reveal"><table>
-      <thead><tr><th>Kriterium</th><th>Interne Festanstellung<br><small>Senior Python Developer</small></th><th>Große IT-Beratung</th><th>Stunden-Freelancer</th><th>Jürgen Peter<br><small>Festpreis-Subcontracting</small></th></tr></thead>
+      <thead><tr><th>Kriterium</th><th>Eigene interne IT-Abteilung<br><small>neu aufgebaut</small></th><th>Standard-SaaS-Software<br><small>CRM &amp; Co. von der Stange</small></th><th>Große Beratung / Agentur<br><small>Enterprise-Anbieter</small></th><th>Jürgen Peter<br><small>Festpreis-Projekt / Individuallösung</small></th></tr></thead>
       <tbody>
-        <tr><td>Kostenmodell</td><td>Fixkosten + Nebenkosten</td><td>Hohe Tagessätze + Margen</td><td>Stundensatz, offenes Risiko</td><td>Festpreis nach Vereinbarung</td></tr>
-        <tr><td>Kostenrisiko bei Einarbeitung</td><td>Vorhanden — volle Gehaltslaufzeit</td><td>Modellabhängig, meist kostenintensiv</td><td>Volles Risiko beim Auftraggeber</td><td>Kein Risiko — klare Arbeitspakete</td></tr>
-        <tr><td>Seniorität</td><td>Abhängig von Besetzung</td><td>Oft junior-lastig, Partner-Verkauf</td><td>Erfahrungsabhängig</td><td>Spezialisierter Python &amp; KI-Fokus</td></tr>
-        <tr><td>Vertragslaufzeit</td><td>Unbefristete Anstellung</td><td>Lange Rahmenverträge</td><td>Vertragsabhängig</td><td>Keine Mindestlaufzeit</td></tr>
-        <tr><td>Sofortige Lieferfähigkeit</td><td>Recruiting-Aufwand von Monaten</td><td>Prozess- &amp; Teamgetrieben</td><td>Je nach Verfügbarkeit</td><td>Sofort startklar</td></tr>
-        <tr><td>Integration &amp; Branding</td><td>Internes Team</td><td>Agenturbranding, Zusatzkosten</td><td>Einzelleistung</td><td>100 % White-Label &amp; NDA</td></tr>
+        <tr><td>Kostenmodell</td><td>Fixe Gehälter + Recruiting + Nebenkosten</td><td>Monatliche Lizenzkosten pro Nutzer, laufend</td><td>Hohe Tagessätze + Margen</td><td>Festpreis nach Vereinbarung, einmalig</td></tr>
+        <tr><td>Passung zu Ihren Prozessen</td><td>Hoch — nach langem internem Aufbau</td><td>Nur im Rahmen der Standard-Produktlogik</td><td>Modellabhängig, oft Standard-Vorgehen</td><td>100 % maßgeschneidert an Ihre Abläufe</td></tr>
+        <tr><td>Time-to-Result</td><td>Monate — Stellenbesetzung, Einarbeitung</td><td>Schnell — aber mit Anpassungslimit</td><td>Prozess- &amp; teamgetrieben, oft langsam</td><td>Sofort startklar, agile Sprints</td></tr>
+        <tr><td>Eigentum &amp; Rechte am Ergebnis</td><td>Internes Eigentum, hoher Vorlauf</td><td>Kein Code-Eigentum, Abhängigkeit vom Anbieter</td><td>Vertragsabhängig, oft Rückbehalt</td><td>100 % Code-Eigentum &amp; DSGVO-Sicherheit</td></tr>
+        <tr><td>Datenschutz &amp; Datenkontrolle</td><td>Vollständig intern</td><td>Daten in US-/EU-Cloud des Anbieters</td><td>Modellabhängig</td><td>DSGVO-konform, On-Premise möglich</td></tr>
+        <tr><td>Laufende Kosten nach Go-Live</td><td>Dauerhafte Personalkosten</td><td>Dauerhafte Lizenzgebühren pro Nutzer</td><td>Oft Folgewartungsverträge</td><td>Keine Mindestlaufzeit, optionales Wartungsmodell</td></tr>
       </tbody></table><p class="note">Sachlicher Modellvergleich mit unverbindlichen Orientierungswerten. Aufwand und Gesamtbedingungen variieren je nach Anbieter, Projektumfang und individueller Vereinbarung.</p></div>
   </div>
 </section>
 
 <section id="kalkulator">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">05 // PROJEKT-UMFANG &amp; FESTPREIS-ORIENTIERUNG</div><h2>Projekt-Scope konfigurieren — Festpreis-Indikation in Sekunden.</h2></div>
+    <div class="section-head reveal"><div class="eyebrow">06 // PROJEKT-UMFANG &amp; FESTPREIS-ORIENTIERUNG</div><h2>Projekt-Scope konfigurieren — Festpreis-Indikation in Sekunden.</h2></div>
     <div class="calc-grid reveal">
       <div class="card calc">
         <div class="field"><label for="">Projektgröße / Komplexität</label>
           <div class="nodes">
             <button class="node size-node active" type="button" data-lo="5000" data-hi="9000" data-wlo="2" data-whi="4">MVP / Automatisierungs-Skript</button>
             <button class="node size-node" type="button" data-lo="9000" data-hi="18000" data-wlo="4" data-whi="8">KI-Integration / RAG-Pipeline</button>
+            <button class="node size-node" type="button" data-lo="12000" data-hi="22000" data-wlo="4" data-whi="10">AI Voice Agent / Telefon-Bot</button>
+            <button class="node size-node" type="button" data-lo="12000" data-hi="25000" data-wlo="5" data-whi="10">Streamlit-Dashboard / Custom CRM</button>
             <button class="node size-node" type="button" data-lo="15000" data-hi="25000" data-wlo="8" data-whi="12">Komplettes Backend-Modul</button>
           </div>
         </div>
@@ -264,6 +348,9 @@ dialog p{color:var(--muted);font-size:.9rem}
             <button class="node opt-node" type="button" data-lo="1500" data-hi="4000" data-wlo="1" data-whi="2">On-Premise / DSGVO-Setup</button>
             <button class="node opt-node" type="button" data-lo="2000" data-hi="4500" data-wlo="1" data-whi="2">ERP-/CRM-API-Anbindung</button>
             <button class="node opt-node" type="button" data-lo="1000" data-hi="3000" data-wlo="0" data-whi="1">Dokumenten-OCR / PDF-Extraktion</button>
+            <button class="node opt-node" type="button" data-lo="1200" data-hi="3500" data-wlo="1" data-whi="2">n8n / Make / Zapier Workflow</button>
+            <button class="node opt-node" type="button" data-lo="1500" data-hi="4000" data-wlo="1" data-whi="2">Kalender- &amp; Telefonie-Anbindung (Voice)</button>
+            <button class="node opt-node" type="button" data-lo="800" data-hi="2500" data-wlo="0" data-whi="1">Betriebs- &amp; Wartungsmodell (optional)</button>
           </div>
         </div>
       </div>
@@ -280,62 +367,74 @@ dialog p{color:var(--muted);font-size:.9rem}
 
 <section id="erfahrung">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">06 // ERFAHRUNGSSPEKTRUM</div><h2>Engineering-Kompetenz vom Prototyp bis zur produktiven KI-Architektur.</h2></div>
+    <div class="section-head reveal"><div class="eyebrow">07 // ERFAHRUNGSSPEKTRUM</div><h2>Engineering-Kompetenz vom Prototyp bis zur produktiven KI-Architektur.</h2></div>
     <div class="skill-layout reveal">
       <div class="nodes">
         <button class="node active" data-skill="Performante, typsichere APIs mit FastAPI, Pydantic und OpenAPI-Spezifikation.">FastAPI &amp; REST-APIs</button>
+        <button class="node" data-skill="Intelligente Sprachassistenten für Terminvereinbarung, Qualifizierung und 24/7-Kundenservice mit Kalender- und CRM-Anbindung.">AI Voice Agents &amp; Telefon-KI</button>
+        <button class="node" data-skill="Individuelle, schlanke CRM-Systeme und Kundenportale — exakt für Ihre Vertriebs- und Serviceprozesse, ohne Lizenzkosten pro Nutzer.">Custom CRM &amp; Kundenportale</button>
+        <button class="node" data-skill="Interaktive KPI-Dashboards und Management-Cockpits mit Python und Streamlit für schnelle, datenbasierte Entscheidungen.">Streamlit-Dashboards</button>
         <button class="node" data-skill="Produktive Retrieval-Pipelines mit Embeddings, Chunking-Strategien und systematischer Evaluation.">RAG &amp; LLM-Systeme</button>
         <button class="node" data-skill="Orchestrierung von Multi-Agent-Workflows mit klaren Guardrails und Testbarkeit.">Multi-Agent-Workflows</button>
         <button class="node" data-skill="Qdrant und pgvector — vom Schema bis zur performanten Ähnlichkeitssuche.">Vektordatenbanken</button>
         <button class="node" data-skill="Robuste Datenstrecken mit Pandas, Polars und geplanten Batch- bzw. Streaming-Jobs.">ETL &amp; Datentransformation</button>
         <button class="node" data-skill="Datenmodelle, Migrationen und Caching-Strategien für hohe Last mit PostgreSQL und Redis.">PostgreSQL &amp; Redis</button>
         <button class="node" data-skill="Automatisierte PDF- und Dokumentenextraktion inklusive Strukturvalidierung per OCR.">OCR &amp; Dokumenten-KI</button>
+        <button class="node" data-skill="Produktionsreife n8n-, Make- und Zapier-Workflows: Error-Handling, Versionierung, Monitoring und Schulung Ihrer Teams.">n8n, Make &amp; Zapier Workflows</button>
         <button class="node" data-skill="Reproduzierbare Deployments mit Docker und CI/CD-Pipelines (GitHub Actions / GitLab).">Docker &amp; CI/CD</button>
         <button class="node" data-skill="Pytest-Suiten, Integrationstests und Review-Disziplin als Standard.">Testing &amp; Qualität</button>
         <button class="node" data-skill="On-Premise-LLMs (Ollama/vLLM) und datenschutzkonforme Verarbeitung nach deutschem bzw. europäischem Recht.">DSGVO &amp; EU AI Act</button>
       </div>
-      <article class="card skill-panel"><div class="eyebrow">KOMPETENZ-PERSPEKTIVE</div><h3>Warum ein spezialisierter Python &amp; KI-Engineer Zeit und Budget schont</h3><p id="skillText" style="color:var(--muted)">Performante, typsichere APIs mit FastAPI, Pydantic und OpenAPI-Spezifikation.</p><p class="note">Subcontracting heißt: Sie erhaltenUmsetzungskompetenz ohne Agentur-Overhead — klare Schnittstellen, sauberer Code und dokumentierte Übergaben, integriert in Ihre Prozesse.</p></article>
+      <article class="card skill-panel"><div class="eyebrow">KOMPETENZ-PERSPEKTIVE</div><h3>Warum ein spezialisierter Python &amp; KI-Engineer Zeit und Budget schont</h3><p id="skillText" style="color:var(--muted)">Performante, typsichere APIs mit FastAPI, Pydantic und OpenAPI-Spezifikation.</p><p class="note">Sie erhalten Umsetzungskompetenz ohne Agentur-Overhead — klare Schnittstellen, sauberer Code und dokumentierte Übergaben, integriert in Ihre Prozesse.</p></article>
     </div>
   </div>
 </section>
 
 <section id="ablauf">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">07 // VORGEHENSWEISE</div><h2>Ein klarer Rahmen für Zusammenarbeit und Steuerung.</h2></div>
+    <div class="section-head reveal"><div class="eyebrow">08 // VORGEHENSWEISE</div><h2>Ein klarer Rahmen für Zusammenarbeit und Steuerung.</h2></div>
     <div class="timeline reveal">
-      <div class="step"><b>01 // SCOPING-CALL</b><p>Anforderungen, Tech-Stack, Schnittstellen und Rahmen gemeinsam klären.</p></div>
+
+<div class="step"><b>01 // SCOPING-CALL</b><p>Prozesse, Tech-Stack, Schnittstellen und Rahmen gemeinsam klären.</p></div>
       <div class="step"><b>02 // FESTPREIS-ANGEBOT</b><p>Arbeitspakete, Meilensteine und Lieferumfang verbindlich fixieren.</p></div>
-      <div class="step"><b>03 // KICKOFF &amp; ENTWICKLUNG</b><p>Integration in Ihre Repos und Tools, agile Umsetzung mit Sprint-Reviews.</p></div>
-      <div class="step"><b>04 // ABNAHME &amp; HANDOVER</b><p>Abnahmetests, Dokumentation und saubere Übergabe an Ihr Team.</p></div>
+      <div class="step"><b>03 // KICKOFF &amp; ENTWICKLUNG</b><p>Integration in Ihre Systeme und Tools, agile Umsetzung mit Sprint-Reviews.</p></div>
+      <div class="step"><b>04 // ABNAHME &amp; HANDOVER</b><p>Abnahmetests, Dokumentation und Übergabe an Ihr Team — inkl. 100 % Code-Eigentum.</p></div>
     </div>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">08 // FAQ</div><h2>Häufige Fragen.</h2></div>
+    <div class="section-head reveal"><div class="eyebrow">09 // FAQ</div><h2>Häufige Fragen von Unternehmenskunden.</h2></div>
     <div class="card faq" style="padding:10px 22px">
-      <details><summary>Wie läuft die Festpreis-Kalkulation ab?</summary><p>Nach einem kurzen technischen Scoping-Call definiere ich Arbeitspakete, Meilensteine und Lieferumfang. Daraus entsteht ein verbindlicher Festpreis — keine Abrechnung nach Stunden, keine Kostenrisiken durch offene Zyklen.</p></details>
-      <details><summary>Arbeiten Sie unter NDA / White-Label für unsere Endkunden?</summary><p>Ja. Ich arbeite vollständig unter Ihrem Markennamen: NDA für jeden Kundenkontakt, White-Label-Kommunikation und keineDirektansprache Ihrer Endkunden. Alle Arbeitspakete laufen formal in Ihrem Auftrag.</p></details>
-      <details><summary>Wie erfolgt die Code-Übergabe und Rechteabtretung?</summary><p>Sämtlicher Code wird in Ihren Git-Repositories entwickelt — kein Nachbearbeitungs-Export. Bei Abnahme trete ich die Nutzungs- und Verwertungsrechte vollständig ab und liefere Dokumentation, Tests und Deployment-Anleitung mit.</p></details>
-      <details><summary>Können KI-Lösungen DSGVO-konform auf deutschen Servern / On-Premise betrieben werden?</summary><p>Ja. Mit On-Premise-Setups (z. B. Ollama oder vLLM) oder EU-gehosteten Modellen bleibt die komplette Verarbeitung innerhalb Ihres Kontrollbereichs. Datensparsamkeit, Löschkonzepte und EU-AI-Act-Readiness fließen direkt in die Architektur ein.</p></details>
+      <details><summary>Wem gehört der entwickelte Code?</summary><p>Zu 100 % Ihnen. Sämtlicher Code wird in Ihren Git-Repositories entwickelt — kein Nachbearbeitungs-Export, kein Vendor-Lock-in. Bei Abnahme trete ich die Nutzungs- und Verwertungsrechte vollständig ab und liefere Dokumentation, Tests und Deployment-Anleitung mit. Sie können die Lösung unabhängig weiterentwickeln und betreiben.</p></details>
+      <details><summary>Können AI Voice Agents und KI-Lösungen DSGVO-konform betrieben werden?</summary><p>Ja. Mit On-Premise-Setups (z. B. Ollama oder vLLM), selbst gehostetem n8n oder EU-gehosteten Modellen bleibt die komplette Verarbeitung innerhalb Ihres Kontrollbereichs — auch bei Telefon-KI: Aufzeichnung freiwillig, Einwilligungsabfragen am Anfang, Einhaltung des TDDDG (Telekommunikation-Digitale-Dienste-Datenschutz-Gesetz). Datensparsamkeit, Löschkonzepte und EU-AI-Act-Readiness fließen direkt in die Architektur ein.</p></details>
+      <details><summary>Warum ein individuelles CRM oder Streamlit-Dashboard statt Standard-Software?</summary><p>Standard-SaaS-Systeme kosten dauerhaft Lizenzgebühren pro Nutzer und enden an den Grenzen der Produktlogik: Prozesse, die nicht ins Schema passen, bleiben Handarbeit. Eine Individuallösung bildet Ihre echten Vertriebs- und Serviceabläufe exakt ab, gehört vollständig Ihnen und amortisiert sich über entfallene Monatsgebühren — ein Streamlit-Dashboard zudem schnell erweitert, wenn neue Kennzahlen wichtig werden.</p></details>
+      <details><summary>Kann ein AI Voice Agent an unser Kalender- und CRM-System angebunden werden?</summary><p>Ja, genau dafür werden sie gebaut: direkte Anbindung an Kalendersysteme (Exchange, Outlook, Google) für automatische Terminvereinbarung und an Ihr CRM bzw. Ihre Datenbanken für Qualifizierung und Follow-ups — vom simplen Terminkassierer bis zum vollständigen Inbound-/Outbound-Qualifizierer mit Übergabe an Ihre Mitarbeitenden.</p></details>
+      <details><summary>Wie läuft die Wartung nach Projektabschluss?</summary><p>Sie erhalten eine vollständige Operations-Dokumentation, Tests und Deployment-Anleitungen — dadurch kann jedes versierte IT-Team die Lösung selbst betreiben. Auf Wunsch begleite ich den Betrieb weiter: optional im Wartungsmodell mit Monitoring, Updates und Erweiterungen, ohne Mindestlaufzeit.</p></details>
+      <details><summary>Welche Automatisierungsplattform ist die richtige — n8n, Make oder Zapier?</summary><p>Das hängt von Ihrer Datenlage und Compliance ab: Bei sensiblen Daten oder KI-Workflows empfehle ich meist selbst gehostetes n8n — volle Datenkontrolle, eigene Nodes in Python/TypeScript, KI-Agent-Nodes. Make punktet bei komplexen visuellen Szenarien mit vielen Verzweigungen, Zapier bei schnellem Start und breiter Standard-App-Anbindung. Wir klären die Wahl gemeinsam im Scoping-Call — inklusive Hybrid-Architektur aus Plattform-Workflow und individuellem Python-Backend.</p></details>
+      <details><summary>Können Automatisierungs-Workflows DSGVO-konform betrieben werden?</summary><p>Ja. Mit selbst gehostetem n8n (Docker, EU-Server oder On-Premise bei Ihnen) bleibt die komplette Verarbeitung im eigenen Kontrollbereich. Aber auch bei Make (EU-Rechenzentren) und Zapier (Auftragsverarbeitungsvertrag) setze ich Datensparsamkeit, Löschkonzepte und minimierte Datenströme architektonisch um.</p></details>
+      <details><summary>Was passiert, wenn ein Workflow im Betrieb fehlschlägt?</summary><p>Produktionsreife Workflows sind so gebaut, dass sie Fehler selbst behandeln: Retries, Error-Branches, Dead-Letter-Queues und Alerting (z. B. Slack/E-Mail). Im Handover erhalten Sie eine Operations-Dokumentation; optional betreue ich Workflows laufend im Wartungsmodell.</p></details>
       <details><summary>Warum Festpreis statt Stundensatz?</summary><p>Weil Budgets planbar sein müssen: Sie kennen die Gesamtkosten vor Start, ich trage das Umsetzungsrisiko. Klare Meilensteine sorgen für Transparenz, ohne dass jede kleine Absprache auf die Stoppuhr geht.</p></details>
-      <details><summary>Für welche Unternehmen eignet sich das Modell?</summary><p>Für Softwarehäuser, KI-Agenturen und IT-Systemhäuser in Deutschland, die Engpässe in Python- oder KI-Umsetzung brücken wollen — projektweise, ohne Recruiting-Aufwand, ohne Mindestlaufzeit und mit sofortiger Startklarheit.</p></details>
+      <details><summary>Für welche Unternehmen eignet sich das Modell?</summary><p>Für KMU, Mittelstand und Fachabteilungen in Deutschland, die Engpässe in Python-, KI- oder Automatisierungs-Umsetzung schließen wollen — projektweise mit Festpreis, ohne Mindestlaufzeit und mit sofortiger Startklarheit.</p></details>
     </div>
   </div>
 </section>
 
 <section id="kontakt">
   <div class="wrap">
-    <div class="section-head reveal"><div class="eyebrow">09 // PROJEKTANFRAGE</div><h2>Projekt anfragen.</h2><p>Skizzieren Sie kurz Ihr Vorhaben und den gewünschten Rahmen. Das Formular dient hier als Demo und versendet keine Daten.</p></div>
+    <div class="section-head reveal"><div class="eyebrow">10 // PROJEKTANFRAGE</div><h2>Projekt anfragen.</h2><p>Skizzieren Sie kurz Ihr Vorhaben und den gewünschten Rahmen. Das Formular dient hier als Demo und versendet keine Daten — nutzen Sie stattdessen E-Mail oder Telefon.</p></div>
+    <div class="quick-contact reveal" style="justify-content:center;margin-bottom:22px">
+      <a href="mailto:projekte@juergenpeter.eu?subject=Projektanfrage%20-%20Ma%C3%9Fgeschneiderte%20KI-L%C3%B6sung">✉ Direkt E-Mail schreiben</a>
+      <a href="tel:+491749423637">☎ Direkt anrufen: +49 174 9423637</a>
+    </div>
     <form class="card form-card reveal" id="requestForm">
       <div class="form-grid">
-        <div><label for="cooperationSelect">Art der Zusammenarbeit</label><select id="cooperationSelect"><option>White-Label Subcontracting</option><option>Festpreis-Projekt</option><option>MVP / Prototyp</option></select></div>
-        <div><label for="techSelect">Tech-Schwerpunkt</label><select id="techSelect"><option>KI &amp; LLM-Integration</option><option>Python Backend / API</option><option>Daten-Pipeline &amp; Automatisierung</option></select></div>
+        <div><label for="cooperationSelect">Art der Zusammenarbeit</label><select id="cooperationSelect"><option>Maßgeschneiderte KI-Lösung</option><option>Prozessautomatisierung</option><option>Festpreis-Projekt</option><option>MVP / Prototyp</option></select></div>
+        <div><label for="techSelect">Tech-Schwerpunkt</label><select id="techSelect"><option>AI Voice Agent</option><option>Streamlit-Dashboard / Custom CRM</option><option>KI &amp; LLM-Integration</option><option>n8n / Make / Zapier Automatisierung</option><option>Python Backend / API</option><option>Daten-Pipeline &amp; Automatisierung</option><option>ERP-/CRM-API-Anbindung</option><option>On-Premise / DSGVO-Setup</option></select></div>
         <div><label for="budgetSelect">Budgetrahmen</label><select id="budgetSelect"><option>5.000 – 15.000 €</option><option>15.000 – 30.000 €</option><option>Individuell nach Scoping</option></select></div>
         <div><label for="company">Unternehmen (optional)</label><input id="company" autocomplete="organization" placeholder="Unternehmen"></div>
-        <div class="full"><label for="description">Projektbeschreibung</label><textarea id="description" placeholder="Kundenszenario, technischer Kontext, bestehender Stack, Zeitrahmen …" required></textarea></div>
-        <div class="full demo">Demo-Hinweis: Dieses Formular überträgt keine Daten an einen Server. Bitte keine vertraulichen Informationen eingeben.</div>
+        <div class="full"><label for="description">Projektbeschreibung</label><textarea id="description" placeholder="Welcher Prozess soll besser werden? Bestehender Stack, Systeme, Zeitrahmen …" required></textarea></div>
         <label class="checkbox full"><input type="checkbox" required><span>Ich bestätige, dass ich die Angaben für diese lokale Demo eingegeben habe. Es findet keine Server-Übertragung statt.</span></label>
         <div class="full"><button class="btn primary" type="submit">Anfrage lokal prüfen →</button><p id="formMessage" class="note" role="status"></p></div>
       </div>
@@ -345,140 +444,164 @@ dialog p{color:var(--muted);font-size:.9rem}
 </main>
 
 <footer>
-  <div class="wrap foot"><span>© <span id="year"></span> Jürgen Peter · Python Engineering &amp; AI Subcontracting</span><div><button data-modal="impressum">Impressum</button><button data-modal="datenschutz">Datenschutz</button></div></div>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Jürgen Peter · Python Engineering &amp; KI-Lösungen für Unternehmen</span>
+    <div class="foot-contact">
+      <a href="mailto:projekte@juergenpeter.eu">✉ projekte@juergenpeter.eu</a>
+      <a href="tel:+491749423637">☎ +49 174 9423637</a>
+    </div>
+    <div><button data-modal="impressum">Impressum</button><button data-modal="datenschutz">Datenschutz</button></div>
+  </div>
 </footer>
 
 <button id="top" aria-label="Zurück nach oben"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/></svg><span>↑</span></button>
 
-<dialog id="impressum"><button class="btn close" style="float:right">Schließen</button><div class="eyebrow">RECHTLICHES</div><h2>Impressum</h2><p><b>Angaben gemäß § 5 DDG</b></p><p>Jürgen Peter<br>Mühlenstraße 8A<br>14167 Berlin<br>Deutschland</p><p>Kontakt: projekte@juergenpeter.eu<br>Telefon: +49 174 9423637</p><p></p><p class="note"></p></dialog>
-<dialog id="datenschutz"><button class="btn close" style="float:right">Schließen</button><div class="eyebrow">RECHTLICHES</div><h2>Datenschutz</h2><p>Diese Demo-Seite enthält keine Serveranbindung und überträgt das Kontaktformular nicht. Die Formularprüfung erfolgt lokal im Browser. Canvas-Animation, Navigation, Konfigurator und Interaktionen nutzen ausschließlich integriertes JavaScript.</p><p>Vor Veröffentlichung sind diese Angaben an Hosting, eingesetzte Dienste, tatsächliche Datenverarbeitungen und Kontaktmöglichkeiten anzupassen.</p></dialog>
+<dialog id="impressum"><button class="btn close" style="float:right">Schließen</button><div class="eyebrow">RECHTLICHES</div><h2>Impressum</h2><p><b>Angaben gemäß § 5 DDG</b></p><p>Jürgen Peter<br>Mühlenstraße 8A<br>14167 Berlin<br>Deutschland</p><p>Kontakt: <a href="mailto:projekte@juergenpeter.eu" style="color:var(--cyan)">projekte@juergenpeter.eu</a><br>Telefon: <a href="tel:+491749423637" style="color:var(--cyan)">+49 174 9423637</a></p></dialog>
+<dialog id="datenschutz">
+  <button class="btn close" style="float:right">Schließen</button>
+  <div class="eyebrow">RECHTLICHES</div>
+  <h2>Datenschutzerklärung</h2>
+  <p><b>Verantwortlicher i. S. d. Art. 4 Nr. 7 DSGVO:</b><br>
+  Jürgen Peter · Mühlenstraße 8A · 14167 Berlin · Deutschland<br>
+  E-Mail: projekte@juergenpeter.eu · Telefon: +49 174 9423637</p>
+  <p><b>1. Allgemeines</b><br>
+  Diese Website verarbeitet personenbezogene Daten ausschließlich auf Grundlage der EU-Datenschutzgrundverordnung (DSGVO) und des BDSG. Es werden keine Cookies gesetzt und keine Analyse-, Tracking- oder Werbedienste (z.&nbsp;B. Google Analytics, Meta Pixel) eingesetzt.</p>
+  <p><b>2. Schriftarten von fonts.bunny.net</b><br>
+  Für die einheitliche Darstellung nutzt diese Website Webfonts des externen Anbieters Bunny Fonts (fonts.bunny.net). Beim Aufruf der Seite lädt Ihr Browser die Schriftdateien direkt von diesem Dienst; dabei wird Ihre
+
+  IP-Adresse an Bunny Fonts übertragen. Bunny Fonts speichert nach eigenen Angaben keine personenbezogenen Daten und setzt keine Cookies (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <p><b>3. Kontaktaufnahme</b><br>
+  Bei Kontaktaufnahme per E-Mail oder Telefon werden Ihre Angaben (Name, Kontaktdaten, Inhalt der Anfrage) ausschließlich zur Bearbeitung der Anfrage verarbeitet (Art. 6 Abs. 1 lit. b DSGVO) und nach abschließender Bearbeitung gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+  <p><b>4. Hosting</b><br>
+  Diese Website wird bei einem Hoster mit Sitz in der Europäischen Union betrieben. Mit dem Hoster besteht ein Vertrag über Auftragsverarbeitung gemäß Art. 28 DSGVO.</p>
+  <p><b>5. Ihre Rechte</b><br>
+  Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch (Art. 21). Zudem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77), z. B. bei der Berliner Beauftragten für Datenschutz und Informationsfreiheit.</p>
+  <p><i>Stand: Dezember 2026</i></p>
+</dialog>
 
 <script>
-(() => {
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Deep-space particles; no external assets or network requests.
-  const canvas = document.getElementById('space'), ctx = canvas.getContext('2d');
-  let w, h, dpr, particles = [];
-  function resize(){
-    dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
-    canvas.width = w*dpr; canvas.height = h*dpr; canvas.style.width = w+'px'; canvas.style.height = h+'px';
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count = Math.min(100, Math.floor(w*h/14000));
-    particles = Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.35,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,a:Math.random()*.55+.18}));
-  }
-  function draw(){
-    ctx.clearRect(0,0,w,h);
-    for(let i=0;i<particles.length;i++){
-      const p=particles[i]; if(!reduceMotion){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(165,225,255,${p.a})`;ctx.fill();
-      for(let j=i+1;j<particles.length;j++){const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,dist=Math.hypot(dx,dy);if(dist<115){ctx.strokeStyle=`rgba(0,210,255,${.12*(1-dist/115)})`;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}
-    }
-    if(!reduceMotion) requestAnimationFrame(draw);
-  }
-  addEventListener('resize',resize);resize();draw();
-
-  // Reveal sections and cards as they enter view.
-  const observer = new IntersectionObserver(entries => entries.forEach(e => {
-    if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}
-  }),{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-
-  // Cursor spotlight and restrained perspective tilt.
-  document.querySelectorAll('.spotlight').forEach(card=>{
-    card.addEventListener('pointermove',e=>{
-      const r=card.getBoundingClientRect();card.style.setProperty('--x',`${e.clientX-r.left}px`);card.style.setProperty('--y',`${e.clientY-r.top}px`);
-      if(card.classList.contains('solution') && !reduceMotion){
-        const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-        card.style.transform=`perspective(900px) rotateX(${-y*3}deg) rotateY(${x*3}deg)`;
-      }
-    });
-    card.addEventListener('pointerleave',()=>{if(card.classList.contains('solution'))card.style.transform=''});
-  });
-
-  // HUD modes (RAG / Backend / Automatisierung).
-  const modes={
-    rag:['RAG, Embeddings & API-Anbindung','FastAPI, Async & Clean Code','Git-Übergabe & Deployment'],
-    backend:['Schema, Migrationen & Caching','FastAPI Service-Layer & Auth','Deployment auf Ihrer Infrastruktur'],
-    automation:['Quellsysteme & Datenformate','ETL-Jobs, Scheduling & APIs','Betriebs-Doku & Monitoring']
-  };
-  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
-    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===btn));
-    const m=modes[btn.dataset.mode];document.getElementById('stakeholder').textContent=m[0];document.getElementById('focus').textContent=m[1];document.getElementById('next').textContent=m[2];
-  }));
-
-  // Method terminal.
-  const methodContent=[
-    ['SCOPING & ARCHITEKTUR','Anforderungen, Schnittstellen und Systemgrenzen festlegen.','Gemeinsam schärfen wir Anforderungen, Datenflüsse und Integrationspunkte. Daraus entsteht eine klare Architektur mit dokumentierten Technologie-Entscheidungen — als verlässliche Grundlage für Festpreis und Meilensteine.',['Anforderungen & User Stories definieren','Architektur- & Technologie-Entscheidungen dokumentieren','Arbeitspakete und Meilensteine festlegen']],
-    ['PROTOTYP & DATA-SETUP','Früh validieren statt spät korrigieren.','Wir setzen Datenmodell, Datenquelle und Kernschnittstellen als lauffähigen Prototyp auf. So lassen sich Annahmen zu RAG-Qualität, Datenqualität und Performance real prüfen, bevor der Festpreis final fixiert wird.',['Datenquellen & Schemata aufsetzen','Kern-Pipeline als Proof-of-Concept umsetzen','Ergebnisse und Erkenntnisse gemeinsam bewerten']],
-    ['AGILE ENTWICKLUNG','Iterativ liefern, sichtbar Fortschritt machen.','Die Umsetzung erfolgt in kurzen Sprints direkt in Ihren Git-Repos und Ihrer Toolchain (Jira/Linear). Regressionstests und Code-Reviews sind fester Bestandteil jedes Meilensteins.',['Sprint-Reviews mit klaren Deliverables','Unit- & Integrationstests (Pytest) pro Sprint','Transparente Fortschritts-Dokumentation']],
-    ['ABNAHME & HANDOVER','Saubere Übergabe ohne Wissensverlust.','Zum Abschluss stehen Abnahmetests, vollständige Dokumentation und Deployment. Alle Rechte gehen auf Sie über — Ihr Team kann den Code eigenständig weiterentwickeln.',['Abnahmetests gegen definierte Kriterien','Code-Übergabe inkl. Rechteabtretung','Deployment- & Betriebs-Dokumentation']]
-  ];
-  document.querySelectorAll('.method-tabs button').forEach(btn=>btn.addEventListener('click',()=>{
-    document.querySelectorAll('.method-tabs button').forEach(b=>b.classList.toggle('active',b===btn));
-    const d=methodContent[Number(btn.dataset.step)];
-    document.getElementById('methodPanel').innerHTML=`<div class="eyebrow">PHASE 0${Number(btn.dataset.step)+1} // ${d[0]}</div><h3>${d[1]}</h3><p>${d[2]}</p><ul>${d[3].map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  }));
-
-  // Project scope configurator (unverbindliche Festpreis-Indikation).
-  const euro=n=>new Intl.NumberFormat('de-DE',{maximumFractionDigits:0}).format(n)+' €';
-  const sizeNodes=document.querySelectorAll('.size-node'),optNodes=document.querySelectorAll('.opt-node');
-  function scopeCalc(){
-    const active=[...sizeNodes].find(n=>n.classList.contains('active'));
-    let lo=+(active?active.dataset.lo:5000), hi=+(active?active.dataset.hi:9000);
-    let wlo=+(active?active.dataset.wlo:2), whi=+(active?active.dataset.whi:4);
-    optNodes.forEach(o=>{
-      if(o.classList.contains('active')){lo+=+o.dataset.lo;hi+=+o.dataset.hi;wlo+=+o.dataset.wlo;whi+=+o.dataset.whi}
-    });
-    const capped=hi>=25000;
-    document.getElementById('scopePrice').textContent=capped
-      ? `ab ${euro(lo)} bis 25.000+ €`
-      : `${euro(lo)} – ${euro(hi)}`;
-    document.getElementById('scopeWeeks').textContent=whi>=12?`${wlo}–12+ Wochen`:`${wlo}–${whi} Wochen`;
-    document.getElementById('scopeSetup').textContent='0 €';
-    document.getElementById('scopeModel').textContent='Festpreis · Meilensteine';
-  }
-  sizeNodes.forEach(n=>n.addEventListener('click',()=>{
-    sizeNodes.forEach(x=>x.classList.toggle('active',x===n));scopeCalc();
-  }));
-  optNodes.forEach(o=>o.addEventListener('click',()=>{
-    o.classList.toggle('active');scopeCalc();
-  }));
-  scopeCalc();
-
-  // Clickable skill nodes (nur Sektion 06 — Konfigurator-Knoten ignorieren).
-  document.querySelectorAll('#erfahrung .node').forEach(n=>n.addEventListener('click',()=>{
-    document.querySelectorAll('#erfahrung .node').forEach(x=>x.classList.toggle('active',x===n));
-    document.getElementById('skillText').textContent=n.dataset.skill;
-  }));
-
-  // Form defaults from CTA links and local-only validation.
-  document.querySelectorAll('.choose').forEach(link=>link.addEventListener('click',()=>{
-    if(link.dataset.cooperation)document.getElementById('cooperationSelect').value=link.dataset.cooperation;
-    if(link.dataset.tech)document.getElementById('techSelect').value=link.dataset.tech;
-  }));
-  document.getElementById('requestForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    document.getElementById('formMessage').textContent=e.currentTarget.checkValidity()
-      ? 'Demo-Prüfung erfolgreich. Es wurden keine Daten übertragen.'
-      : 'Bitte füllen Sie die erforderlichen Felder aus.';
-  });
-
-  // Scroll progress button.
-  const topBtn=document.getElementById('top'), ring=document.querySelector('#top circle');
-  function scrollState(){
-    const max=document.documentElement.scrollHeight-innerHeight, progress=max>0?scrollY/max:0;
-    ring.style.strokeDashoffset=138*(1-progress);topBtn.classList.toggle('show',scrollY>350);
-  }
-  addEventListener('scroll',scrollState,{passive:true});scrollState();
-  topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}));
-  document.getElementById('year').textContent=new Date().getFullYear();
-
-  // Accessible information modals.
-  document.querySelectorAll('[data-modal]').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.modal).showModal()));
-  document.querySelectorAll('dialog .close').forEach(btn=>btn.addEventListener('click',()=>btn.closest('dialog').close()));
-  document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+// Sternenhimmel-Canvas
+(function(){
+  const c=document.getElementById('space'),x=c.getContext('2d');let s=[];
+  function rs(){c.width=innerWidth;c.height=innerHeight;
+    s=Array.from({length:160},()=>({x:Math.random()*c.width,y:Math.random()*c.height,
+      r:Math.random()*1.4+.3,tw:Math.random()*Math.PI*2,v:.008+Math.random()*.02}))}
+  rs();addEventListener('resize',rs);
+  (function draw(){x.clearRect(0,0,c.width,c.height);
+    for(const st of s){st.tw+=st.v;const a=.3+Math.abs(Math.sin(st.tw))*.7;
+      x.globalAlpha=a;x.fillStyle='#cfe6ff';x.beginPath();
+      x.arc(st.x,st.y,st.r,0,Math.PI*2);x.fill()}
+    x.globalAlpha=1;requestAnimationFrame(draw)})();
 })();
+
+// Spotlight-Effekt auf Karten
+document.querySelectorAll('.spotlight').forEach(el=>{
+  el.addEventListener('pointermove',e=>{
+    const r=el.getBoundingClientRect();
+    el.style.setProperty('--x',(e.clientX-r.left)+'px');
+    el.style.setProperty('--y',(e.clientY-r.top)+'px');
+  });
+});
+
+// Scroll-Reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Zurück-nach-oben-Button inkl. Fortschrittsring
+const topBtn=document.getElementById('top'),ring=topBtn.querySelector('circle');
+const updTop=()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  topBtn.classList.toggle('show',scrollY>600);
+  ring.style.strokeDashoffset=138-138*(h?Math.min(scrollY/h,1):0);
+};
+addEventListener('scroll',updTop,{passive:true});updTop();
+topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+// Jahr im Footer
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// HUD-Tabs (Pipeline-Inhalte je Modus austauschen)
+const modes={
+  rag:{s:'RAG, Embeddings & Dokumenten-KI',f:'FastAPI, Vektor-DB & API-Anbindung'},
+  voice:{s:'Sprach-KI, STT/TTS & Anbindung',f:'Kalender & CRM direkt integriert'},
+  backend:{s:'Streamlit, CRM & Datenmodelle',f:'FastAPI, Postgres & Redis'},
+  automation:{s:'n8n / Make / Zapier Workflows',f:'Webhooks, Error-Handling & Monitoring'}
+};
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(o=>o.classList.remove('active'));
+  t.classList.add('active');
+  const m=modes[t.dataset.mode];
+  if(m){document.getElementById('stakeholder').textContent=m.s;
+    document.getElementById('focus').textContent=m.f;}
+}));
+
+// Methodik-Tabs
+const panels=[
+ {e:'PHASE 01 // SCOPING & ARCHITEKTUR',h:'Anforderungen, Schnittstellen und Systemgrenzen festlegen.',p:'Gemeinsam schärfen wir Anforderungen, Datenflüsse und Integrationspunkte. Daraus entsteht eine klare Architektur mit dokumentierten Technologie-Entscheidungen — als verlässliche Grundlage für Festpreis und Meilensteine.',l:['Anforderungen & User Stories definieren','Architektur- & Technologie-Entscheidungen dokumentieren','Arbeitspakete und Meilensteine festlegen']},
+ {e:'PHASE 02 // PROTOTYP & DATA-SETUP',h:'Früh verifizieren, bevor skaliert wird.',p:'Ein funktionsfähiger Prototyp validiert Architektur und Datenlage, bevor die vollständige Umsetzung beginnt. Datenquellen werden angebunden und transformiert.',l:['Prototyp der Kernfunktionen','Anbindung und Prüfung der Datenquellen','Frühzeitiges Feedback mit Ihren Fachabteilungen']},
+ {e:'PHASE 03 // AGILE ENTWICKLUNG',h:'Kurze Iterationen mit überprüfbaren Ergebnissen.',p:'Umsetzung in agilen Sprints mit regelmäßigen Reviews — direkt in Ihren Systemen und Tools.',l:['Sprint-basierte Umsetzung','Code-Reviews und Testing (Pytest)','Transparenter Fortschritt über Ihre Projekttools']},
+ {e:'PHASE 04 // ABNAHME & HANDOVER',h:'Saubere Übergabe ohne Vendor-Lock-in.',p:'Abnahmetests, vollständige Dokumentation und Übergabe an Ihr Team inklusive Nutzungs- und Verwertungsrechten.',l:['Abnahme- und Integrationstests','Dokumentation & Deployment-Anleitung','Vollständige Rechteabtretung']}
+];
+const mp=document.getElementById('methodPanel');
+document.querySelectorAll('.method-tabs button').forEach((b,i)=>
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.method-tabs button').forEach(o=>o.classList.remove('active'));
+    b.classList.add('active');
+    const d=panels[i];
+    mp.innerHTML='<div class="eyebrow">'+d.e+'</div><h3>'+d.h+'</h3><p>'+d.p+'</p>'
+      +'<ul>'+d.l.map(li=>'<li>'+li+'</li>').join('')+'</ul>';
+  }));
+
+// Erfahrungs-Nodes
+const st=document.getElementById('skillText');
+document.querySelectorAll('[data-skill]').forEach(n=>n.addEventListener('click',()=>{
+  document.querySelectorAll('[data-skill]').forEach(o=>o.classList.remove('active'));
+  n.classList.add('active');
+  st.textContent=n.dataset.skill;
+}));
+
+// Projekt-Kalkulator
+let size={lo:5000,hi:9000,wlo:2,whi:4};const opts=new Set();
+function calc(){
+  let lo=size.lo,hi=size.hi,wlo=size.wlo,whi=size.whi;
+  for(const o of opts.values()){lo+=o.lo;hi+=o.hi;wlo+=o.wlo;whi+=o.whi}
+  const f=n=>n.toLocaleString('de-DE');
+  document.getElementById('scopePrice').textContent=f(lo)+' – '+f(hi)+' €';
+  document.getElementById('scopeWeeks').textContent=wlo+'–'+whi+' Wochen';
+  document.getElementById('scopeSetup').textContent='0 €';
+  document.getElementById('scopeModel').textContent='Festpreis · Meilensteine';
+}
+document.querySelectorAll('.size-node').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.size-node').forEach(o=>o.classList.remove('active'));
+  b.classList.add('active');
+  size={lo:+b.dataset.lo,hi:+b.dataset.hi,wlo:+b.dataset.wlo,whi:+b.dataset.whi};
+  calc();
+}));
+document.querySelectorAll('.opt-node').forEach(b=>b.addEventListener('click',()=>{
+  b.classList.toggle('active');
+  const k={lo:+b.dataset.lo,hi:+b.dataset.hi,wlo:+b.dataset.wlo,whi:+b.dataset.whi};
+  if(b.classList.contains('active')){opts.add(k)}else{opts.delete(k)}
+  calc();
+}));
+
+// Kontakt-Formular (nur lokale Demo, kein Versand)
+document.getElementById('requestForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('formMessage').textContent=
+    'Demo: Anfrage wurde lokal geprüft, aber nicht gesendet. Bitte per E-Mail an projekte@juergenpeter.eu wenden.';
+});
+
+// Dialoge & Formular-Vorauswahl durch Service-Links
+document.querySelectorAll('[data-modal]').forEach(b=>
+  b.addEventListener('click',()=>document.getElementById(b.dataset.modal).showModal()));
+document.querySelectorAll('dialog .close').forEach(b=>
+  b.addEventListener('click',()=>b.closest('dialog').close()));
+document.querySelectorAll('.choose').forEach(a=>a.addEventListener('click',()=>{
+  if(a.dataset.cooperation)document.getElementById('cooperationSelect').value=a.dataset.cooperation;
+  if(a.dataset.tech)document.getElementById('techSelect').value=a.dataset.tech;
+}));
 </script>
 </body>
 </html>
